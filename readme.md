@@ -1,13 +1,13 @@
-# Embed Lottie Player — Add Interactive Lottie Animations with Block Support
+# Embed Lottie Player - Add Interactive Lottie Animations with Block Support
 
 ![Embed Lottie Player Banner](https://ps.w.org/embed-lottie-player/assets/banner-772x250.png)
 
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.5+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/embed-lottie-player/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](./readme.txt)
 [![GPLv3 License](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](./readme.txt)
-[![Stable Version](https://img.shields.io/badge/Version-1.3.0-blue.svg?style=flat-square)](./readme.txt)
+[![Stable Version](https://img.shields.io/badge/Version-1.3.1-blue.svg?style=flat-square)](./readme.txt)
 
-**Embed Lottie Player** is a Gutenberg block plugin that lets you embed any `.json` or `.lottie` animation file into WordPress posts, pages, and widgets — with full playback controls, alignment options, and customizable player styling, all without writing a single line of code.
+**Embed Lottie Player** is a Gutenberg block plugin that lets you embed any `.json` or `.lottie` animation file into WordPress posts, pages, and widgets - with full playback controls, alignment options, and customizable player styling, all without writing a single line of code.
 
 ---
 
@@ -22,7 +22,7 @@ Everything you need to add beautiful Lottie animations to your WordPress site:
 - **Loop:** Repeat the animation seamlessly on a continuous loop.
 - **Link:** Attach a URL to the player so it acts as a clickable element.
 - **Width & Alignment:** Set a custom width and align the player left, center, or right.
-- **Player Controls Styling:** Customize the controls bar — Height, Background Color, Icons Color, Icons Hover Color, Icon Active Color, Tracker Color, and Thumb Color.
+- **Player Controls Styling:** Customize the controls bar - Height, Background Color, Icons Color, Icons Hover Color, Icon Active Color, Tracker Color, and Thumb Color.
 
 ### Pro Features
 Unlock advanced playback and interactivity controls:
@@ -51,8 +51,8 @@ Unlock advanced playback and interactivity controls:
 ## Technical Stack
 
 - **Block Framework:** WordPress Block API v3 (Gutenberg)
-- **Animation Engine:** [@dotlottie/player-component](https://github.com/dotlottie/player-component) (MIT) — Web component for rendering `.json` and `.lottie` files.
-- **Interactivity Library:** [@lottiefiles/lottie-interactivity](https://github.com/LottieFiles/lottie-interactivity) (MIT) — Scroll and cursor sync for Lottie animations.
+- **Animation Engine:** [@dotlottie/player-component](https://github.com/dotlottie/player-component) (MIT) - Web component for rendering `.json` and `.lottie` files.
+- **Interactivity Library:** [@lottiefiles/lottie-interactivity](https://github.com/LottieFiles/lottie-interactivity) (MIT) - Scroll and cursor sync for Lottie animations.
 - **Build System:** `@wordpress/scripts` (Webpack) + Gulp for asset bundling and deployment.
 - **Styling:** SCSS with scoped block styles.
 - **Admin Dashboard:** React SPA with React Router for the Help & Demos panel.

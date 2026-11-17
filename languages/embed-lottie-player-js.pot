@@ -1,0 +1,183 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"X-Generator: babel-plugin-makepot\n"
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:179
+msgid "Dismiss BFCM offer"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:180
+msgid "Dismiss"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:35
+#: src/admin/utils/data.js:13
+msgid "Save 45%"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:39
+#: src/admin/utils/data.js:22
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:92
+msgid "Upgrade to %s Pro"
+msgstr ""
+
+#: ../bpl-tools/Admin/BFCMBanner/index.js:92
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: src/admin/utils/data.js:102
+msgid "Configure Playback"
+msgstr ""
+
+#: src/admin/utils/data.js:103
+msgid ""
+"Turn <strong>Autoplay</strong>, <strong>Loop</strong>, and <strong>Show "
+"Controls</strong> on or off. Set the player width, height, and alignment, "
+"and color the control bar to match your design."
+msgstr ""
+
+#: src/admin/utils/data.js:107
+msgid "Link & Publish"
+msgstr ""
+
+#: src/admin/utils/data.js:108
+msgid ""
+"Optionally add a link to the player, then publish. Captions, hover play, "
+"direction, speed, and <strong>Interactivity</strong> are available in Pro."
+msgstr ""
+
+#: src/admin/utils/data.js:14
+msgid "Black Friday Sale: Upgrade to Lottie Player Pro"
+msgstr ""
+
+#: src/admin/utils/data.js:15
+msgid ""
+"Get 45% off on Lottie Player Pro this Black Friday!<br />Upload .json and "
+".lottie files directly with advanced scroll & cursor interactivity."
+msgstr ""
+
+#: src/admin/utils/data.js:17
+msgid "Upload .json & .lottie Files"
+msgstr ""
+
+#: src/admin/utils/data.js:171
+msgid "View More Changelogs"
+msgstr ""
+
+#: src/admin/utils/data.js:173
+msgid "Upload Lottie files from media library."
+msgstr ""
+
+#: src/admin/utils/data.js:174
+msgid "Animation options like Speed, Count, Interval."
+msgstr ""
+
+#: src/admin/utils/data.js:175
+msgid "Forward or Backward Direction."
+msgstr ""
+
+#: src/admin/utils/data.js:176
+msgid "Interactivity to play the Animation based on different interactivity."
+msgstr ""
+
+#: src/admin/utils/data.js:177
+msgid "Shortcode support to display lottie player anywhere."
+msgstr ""
+
+#: src/admin/utils/data.js:18
+msgid "Scroll & Cursor Interactivity"
+msgstr ""
+
+#: src/admin/utils/data.js:187
+msgid "Default Player"
+msgstr ""
+
+#: src/admin/utils/data.js:19
+msgid "Hover & Click Triggers"
+msgstr ""
+
+#: src/admin/utils/data.js:194
+msgid "Without Controls & Caption"
+msgstr ""
+
+#: src/admin/utils/data.js:20
+msgid "Custom Captions & Typography"
+msgstr ""
+
+#: src/admin/utils/data.js:201
+msgid "Bounce Mode"
+msgstr ""
+
+#: src/admin/utils/data.js:208
+msgid "Backward Direction"
+msgstr ""
+
+#: src/admin/utils/data.js:215
+msgid "Custom Controls & Caption"
+msgstr ""
+
+#: src/admin/utils/data.js:222
+msgid "Interactivity"
+msgstr ""
+
+#: src/admin/utils/data.js:240
+msgid "Buy Now ➜"
+msgstr ""
+
+#: src/admin/utils/data.js:41
+msgid "Add Interactive Lottie Animations with Block Support"
+msgstr ""
+
+#: src/admin/utils/data.js:42
+msgid ""
+"Embed any LottieFiles animations, .json or .dotlottie files to your "
+"WordPress Posts, Pages, Widgets, and more. This plugin is packed with many "
+"useful features. You can show your Lottie files exactly the way you want."
+msgstr ""
+
+#: src/admin/utils/data.js:73
+msgid "Start Now"
+msgstr ""
+
+#: src/admin/utils/data.js:80
+msgid "Animation"
+msgstr ""
+
+#: src/admin/utils/data.js:80
+msgid "Interactive"
+msgstr ""
+
+#: src/admin/utils/data.js:81
+msgid "Formats"
+msgstr ""
+
+#: src/admin/utils/data.js:91
+msgid "Add the Lottie Player Block"
+msgstr ""
+
+#: src/admin/utils/data.js:92
+msgid ""
+"Open the block editor on any post or page. Click the <strong>+</strong> "
+"icon or type <strong>/Lottie Player</strong> to find and insert the Lottie "
+"Player block."
+msgstr ""
+
+#: src/admin/utils/data.js:93
+msgid "Open Editor"
+msgstr ""
+
+#: src/admin/utils/data.js:97
+msgid "Add Your Animation File"
+msgstr ""
+
+#: src/admin/utils/data.js:98
+msgid ""
+"Paste the URL of your <strong>.json</strong> or <strong>.lottie</strong> "
+"animation into the <strong>Lottie file url</strong> field in the block "
+"settings sidebar. With Pro, upload files directly from the WordPress media "
+"library."
+msgstr ""

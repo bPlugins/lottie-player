@@ -1,18 +1,44 @@
+import { __ } from '@wordpress/i18n';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
 import Header from '../../../../bpl-tools/Admin/Header';
+import BFCMBanner from '../../../../bpl-tools/Admin/BFCMBanner';
 
 const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'Demos', href: '/demos' },
-	{ name: 'Pricing', href: '/pricing' },
-	{ name: 'Feature Comparison', href: '/feature-comparison' }
+	{ name: __('Welcome', 'embed-lottie-player'), href: '/welcome' },
+	{ name: __('Demos', 'embed-lottie-player'), href: '/demos' },
+	{ name: __('Pricing', 'embed-lottie-player'), href: '/pricing' },
+	{ name: __('Feature Comparison', 'embed-lottie-player'), href: '/feature-comparison' }
 ];
 
 const Layout = (props) => {
 	const location = useLocation();
+	const { bfcmBanner, isPremium, isBFCMDismissed, dismissNonce } = props;
+
+	const handleDismiss = () => {
+		if (dismissNonce && window.ajaxurl) {
+			const data = new FormData();
+			data.append('action', 'lpb_dismiss_bfcm_banner');
+			data.append('nonce', dismissNonce);
+			fetch(window.ajaxurl, {
+				method: 'POST',
+				body: data,
+			}).catch(() => {
+				// ignore network error
+			});
+		}
+	};
 
 	return <div className='bPlDashboard'>
+		{bfcmBanner && (
+			<BFCMBanner
+				{...bfcmBanner}
+				isPremium={isPremium}
+				isDismissed={isBFCMDismissed}
+				onDismiss={handleDismiss}
+			/>
+		)}
+
 		<Header {...props}>
 			<nav className='bPlDashboardNav'>
 				{navigation?.map((item, index) => <Link

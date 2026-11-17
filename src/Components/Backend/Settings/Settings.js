@@ -52,7 +52,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
 					<PanelBody title={<>{__('Interactivity', 'embed-lottie-player')}<PremiumBadge /></>} {...panelBodyIF}>
-						<PremiumPanel title={__('Lottie Interactivity', 'embed-lottie-player')} description={__('Trigger animations on scroll, cursor move, click, or viewport entry — 8 interaction modes for immersive, scroll-synced & cursor-driven experiences.', 'embed-lottie-player')} pricingUrl={pricingUrl} />
+						<PremiumPanel title={__('Lottie Interactivity', 'embed-lottie-player')} description={__('Trigger animations on scroll, cursor move, click, or viewport entry - 8 interaction modes for immersive, scroll-synced & cursor-driven experiences.', 'embed-lottie-player')} pricingUrl={pricingUrl} />
 					</PanelBody>
 
 
@@ -60,7 +60,7 @@ const Settings = ({ attributes, setAttributes }) => {
 						{__('Caption', 'embed-lottie-player')}
 						<PremiumBadge />
 					</>} {...panelBodyIF}>
-						<PremiumPanel title={__('Lottie Caption', 'embed-lottie-player')} description={__('Add engaging captions to your animations — control text, alignment, typography, colors & spacing to match your brand.', 'embed-lottie-player')} pricingUrl={pricingUrl} />
+						<PremiumPanel title={__('Lottie Caption', 'embed-lottie-player')} description={__('Add engaging captions to your animations - control text, alignment, typography, colors & spacing to match your brand.', 'embed-lottie-player')} pricingUrl={pricingUrl} />
 					</PanelBody>
 				</>}
 
@@ -97,7 +97,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 
 		<BlockControls>
-			<AlignmentToolbar value={playerAlign} onChange={val => setAttributes({ playerAlign: val })} describedBy={__('Player Alignment')} alignmentControls={[
+			<AlignmentToolbar value={playerAlign} onChange={val => setAttributes({ playerAlign: val })} describedBy={__('Player Alignment', 'embed-lottie-player')} alignmentControls={[
 				{ title: __('Player in left', 'embed-lottie-player'), align: 'left', icon: 'align-left' },
 				{ title: __('Player in center', 'embed-lottie-player'), align: 'center', icon: 'align-center' },
 				{ title: __('Player in right', 'embed-lottie-player'), align: 'right', icon: 'align-right' }

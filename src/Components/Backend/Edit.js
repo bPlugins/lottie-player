@@ -6,12 +6,12 @@ import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import DotLottiePlayer from '../Common/DotLottiePlayer';
-import { toggleAttr } from '../../utils/functions';
+import { toggleAttr, labelAnimation } from '../../utils/functions';
 import { prefix } from '../../utils/data';
 
 const Edit = props => {
 	const { attributes, setAttributes } = props;
-	const { file, isControls, isAutoplay, isLoop, background } = attributes;
+	const { file, isControls, isAutoplay, isLoop, isHover, mode, direction, count, speed, description, background } = attributes;
 
 	const blockProps = useBlockProps();
 
@@ -25,23 +25,28 @@ const Edit = props => {
 	useEffect(() => {
 		lottieWrapper ? lottieWrapper.innerHTML = '' : '';
 
-		const loopVal = isLoop ? true : false;
+		const loopCount = 0 < count ? count : true;
+		const loopVal = isLoop ? loopCount : false;
 
 		const reInitPlayer = document.createElement('dotlottie-player');
 		toggleAttr(reInitPlayer, file, 'src', file);
 		toggleAttr(reInitPlayer, isControls, 'controls', '');
 		toggleAttr(reInitPlayer, isAutoplay, 'autoplay', '');
 		toggleAttr(reInitPlayer, isLoop, 'loop', loopVal);
-		toggleAttr(reInitPlayer, false, 'hover', '');
-		toggleAttr(reInitPlayer, 'normal', 'mode', 'normal');
-		toggleAttr(reInitPlayer, 1, 'speed', 1);
-		toggleAttr(reInitPlayer, true, 'direction', 1);
+		toggleAttr(reInitPlayer, isHover, 'hover', '');
+		toggleAttr(reInitPlayer, mode, 'mode', mode);
+		toggleAttr(reInitPlayer, speed, 'speed', speed);
+		toggleAttr(reInitPlayer, true, 'direction', direction);
 		toggleAttr(reInitPlayer, false, 'intermission', 0);
 		toggleAttr(reInitPlayer, background, 'background', background);
+		toggleAttr(reInitPlayer, description, 'description', description);
+		toggleAttr(reInitPlayer, description, 'aria-label', description);
+		toggleAttr(reInitPlayer, description, 'role', 'figure');
 		toggleAttr(reInitPlayer, true, 'debug');
 
 		lottieWrapper ? lottieWrapper.appendChild(reInitPlayer) : '';
-	}, [file, isControls, isAutoplay, isLoop, background]);
+		labelAnimation(reInitPlayer, description);
+	}, [file, isControls, isAutoplay, isLoop, isHover, mode, direction, count, speed, description, background]);
 
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} />

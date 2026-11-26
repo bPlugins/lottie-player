@@ -1,7 +1,9 @@
 <?php
 namespace LPB\Admin;
 
-if ( !defined( 'ABSPATH' ) ) { exit; }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * SubMenu class
@@ -23,7 +25,7 @@ class SubMenu {
 	 *
 	 * @return void
 	 */
-	public function adminMenu(){
+	public function adminMenu() {
 		add_submenu_page(
 			'tools.php',
 			__( 'Lottie Player - bPlugins', 'embed-lottie-player' ),

@@ -12,11 +12,11 @@ export const bfcmBannerInfo = {
 	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
 	badgeText: __('Save 45%', 'embed-lottie-player'),
 	heading: __('Black Friday Sale: Upgrade to Lottie Player Pro', 'embed-lottie-player'),
-	description: __('Get 45% off on Lottie Player Pro this Black Friday!<br />Upload .json and .lottie files directly with advanced scroll & cursor interactivity.', 'embed-lottie-player'),
+	description: __('Get 45% off on Lottie Player Pro this Black Friday!<br />Unlock advanced scroll & cursor interactivity, play segments and styled captions.', 'embed-lottie-player'),
 	features: [
-		__('Upload .json & .lottie Files', 'embed-lottie-player'),
 		__('Scroll & Cursor Interactivity', 'embed-lottie-player'),
-		__('Hover & Click Triggers', 'embed-lottie-player'),
+		__('Click to Play Trigger', 'embed-lottie-player'),
+		__('Play Segment & Loop Interval', 'embed-lottie-player'),
 		__('Custom Captions & Typography', 'embed-lottie-player')
 	],
 	ctaText: __('Unlock PRO Features →', 'embed-lottie-player'),
@@ -95,23 +95,37 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 2,
 						title: __('Add Your Animation File', 'embed-lottie-player'),
-						body: __('Paste the URL of your <strong>.json</strong> or <strong>.lottie</strong> animation into the <strong>Lottie file url</strong> field in the block settings sidebar. With Pro, upload files directly from the WordPress media library.', 'embed-lottie-player')
+						body: __('Upload a <strong>.json</strong> or <strong>.lottie</strong> animation from the WordPress media library, or paste its URL into the <strong>Lottie file url</strong> field in the block settings sidebar.', 'embed-lottie-player')
 					},
 					{
 						num: 3,
 						title: __('Configure Playback', 'embed-lottie-player'),
-						body: __('Turn <strong>Autoplay</strong>, <strong>Loop</strong>, and <strong>Show Controls</strong> on or off. Set the player width, height, and alignment, and color the control bar to match your design.', 'embed-lottie-player')
+						body: __('Turn <strong>Autoplay</strong>, <strong>Loop</strong>, <strong>Hover</strong> and <strong>Show Controls</strong> on or off, and set the <strong>Mode</strong>, <strong>Direction</strong>, <strong>Count</strong> and <strong>Speed</strong>. Set the player width and alignment, and color the control bar to match your design.', 'embed-lottie-player')
 					},
 					{
 						num: 4,
 						title: __('Link & Publish', 'embed-lottie-player'),
-						body: __('Optionally add a link to the player, then publish. Captions, hover play, direction, speed, and <strong>Interactivity</strong> are available in Pro.', 'embed-lottie-player')
+						body: __('Optionally add a link to the player (in a new tab if you like) and play the animation when it becomes visible, then publish. Captions, play segments, and scroll, cursor and click <strong>Interactivity</strong> are available in Pro.', 'embed-lottie-player')
 					}
 				]
 			}
 		]
 	},
 	changelogs: [
+		{
+			version: '1.4.0 - 26 Nov 2026',
+			type: 'security',
+			list: [
+				'<strong>Security:</strong> Fixed a stored XSS where a Contributor could set the player link to a javascript: URL that ran a script when someone clicked the player. Links now only allow http, https, mailto and tel.',
+				'<strong>Security:</strong> Block settings are now encoded more strictly before they reach the page.',
+				'<strong>New:</strong> Upload .json and .lottie files from the media library. Uploads are checked to be real Lottie animations.',
+				'<strong>New:</strong> Hover play, Mode (normal or bounce), Direction, Count and Speed options',
+				'<strong>New:</strong> Open the player link in a new tab',
+				"<strong>New:</strong> 'Play animation when visible' interactivity",
+				'<strong>New:</strong> Lazy Load - load the animation only when it is about to enter the viewport',
+				'<strong>New:</strong> Accessibility - screen reader description and reduced motion support'
+			]
+		},
 		{
 			version: '1.3.1 - 17 Nov 2026',
 			type: 'new',
@@ -170,10 +184,10 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogsLimit: 2,
 	changelogsReadMoreLabel: __('View More Changelogs', 'embed-lottie-player'),
 	proFeatures: [
-		__('Upload Lottie files from media library.', 'embed-lottie-player'),
-		__('Animation options like Speed, Count, Interval.', 'embed-lottie-player'),
-		__('Forward or Backward Direction.', 'embed-lottie-player'),
-		__('Interactivity to play the Animation based on different interactivity.', 'embed-lottie-player'),
+		__('Scroll, cursor and click Interactivity.', 'embed-lottie-player'),
+		__('Play a segment of the animation with start and end frames.', 'embed-lottie-player'),
+		__('Interval between animation loops.', 'embed-lottie-player'),
+		__('Caption with full styling options.', 'embed-lottie-player'),
 		__('Shortcode support to display lottie player anywhere.', 'embed-lottie-player')
 	],
 })

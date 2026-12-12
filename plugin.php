@@ -158,7 +158,7 @@ if ( ! function_exists( 'lpb_fs' ) ) {
 					wp_enqueue_style( 'lpb-admin-dashboard', LPB_DIR_URL . 'build/admin/dashboard.css', [], LPB_VERSION );
 
 					$asset_file = include LPB_DIR_PATH . 'build/admin/dashboard.asset.php';
-					wp_enqueue_script( 'lpb-admin-dashboard', LPB_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset_file['dependencies'], [ 'wp-util' ] ), LPB_VERSION, true );
+					wp_enqueue_script( 'lpb-admin-dashboard', LPB_DIR_URL . 'build/admin/dashboard.js', $asset_file['dependencies'], LPB_VERSION, true );
 					wp_set_script_translations( 'lpb-admin-dashboard', 'embed-lottie-player', LPB_DIR_PATH . 'languages' );
 				}
 			}
@@ -169,10 +169,10 @@ if ( ! function_exists( 'lpb_fs' ) ) {
 			 * @return void
 			 */
 			public function enqueueBlockAssets() {
-				// @dotlottie/player-component 1.4.0 (the version in the file's package metadata)
-				wp_register_script( 'embed-lottie-player-dotlottie', LPB_DIR_URL . 'public/js/dotlottie-player.js', [], '1.4.0', true );
-				// The bundled lottie-interactivity build carries no version, so the plugin's version busts the cache
-				wp_register_script( 'embed-lottie-player-interactivity', LPB_DIR_URL . 'public/js/lottie-interactivity.min.js', [ 'embed-lottie-player-dotlottie' ], LPB_VERSION, true );
+				// Loads @dotlottie/player-component 2.7.12 (public/js/dotlottie-player/) only where a player is shown
+				wp_register_script( 'embed-lottie-player-dotlottie', LPB_DIR_URL . 'public/js/dotlottie-player-loader.js', [], '2.7.12', true );
+				// @lottiefiles/lottie-interactivity 1.6.2
+				wp_register_script( 'embed-lottie-player-interactivity', LPB_DIR_URL . 'public/js/lottie-interactivity.min.js', [ 'embed-lottie-player-dotlottie' ], '1.6.2', true );
 			}
 
 			/**

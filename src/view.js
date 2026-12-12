@@ -5,7 +5,7 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import DotLottiePlayer from './Components/Common/DotLottiePlayer';
 import { prefix } from './utils/data';
-import { sanitizeURL } from '../../bpl-tools/utils/common';
+import { sanitizeURL } from './utils/sanitize';
 
 document.addEventListener('DOMContentLoaded', () => {
 	const playerEls = document.querySelectorAll('.wp-block-lpb-lottie-player');

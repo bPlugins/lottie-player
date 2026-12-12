@@ -25,7 +25,7 @@ You can easily configure controls, autoplay, looping, hover, playback mode, dire
 
 The Pro version adds interactivity options like scroll synchronization, cursor movement effects, and click-triggered animations. Play a specific segment of the animation with start and end frames, and set an interval between animation loops for precise control over animation behavior.
 
-Additionally, you can display captions below the player and customize their appearance with various styling options including text alignment, typography, colors, padding, and margins.
+Pro also displays captions below the player and styles them with text alignment, typography, colors, padding and margins.
 
 With its features, this plugin offers a comprehensive solution for integrating and customizing Lottie animations to elevate the visual appeal and interactivity of your WordPress website.
 
@@ -214,16 +214,19 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.5.0 - 12 Dec 2026 =
 * **Security:** Block width, control height and colour values are now checked more strictly before they are used in the player's styles, so they can no longer add other CSS to the page.
+* **Security:** The player now uses the lottie-web build without expressions, so a Lottie file can no longer run script on the page.
 * **Security:** A usage-tracking opt-in link that did not start on this site's opt-in screen now asks the administrator to confirm, and saves nothing until they do.
 * **Fix:** Deleting the plugin no longer ends in an error when Embed Lottie Player Pro was active while the plugin was deactivated.
-* **Update:** Freemius Lite SDK 2.3.0. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them.
+* **Update:** dotLottie player 2.7.12 (was 1.4.0) and lottie-interactivity 1.6.2. The player loads only on pages that show it, also with classic themes, and its debug mode is off.
+* **Update:** Freemius Lite SDK 2.3.1. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin's menu.
 * **Improvement:** The block's sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.
 * **Improvement:** The block settings show only the free options. The Pro options, badges and upgrade notices are no longer in the editor.
 * **Improvement:** Blocks saved with Pro keep their interactivity and loop interval while only the free plugin is active.
-* **Improvement:** The dashboard loads nothing from other sites: the pricing details, images and fonts are bundled, and the demos, tutorial video and checkout open in a new tab.
+* **Improvement:** The dashboard loads nothing from other sites: the pricing details and images are bundled, and the demos, tutorial video and checkout open in a new tab.
 * **Improvement:** The dashboard no longer hides other plugins' admin notices, and Our Plugins links to the plugin installer instead of installing plugins itself.
-* **Improvement:** Smaller editor script: unused code and icon files are no longer included.
+* **Improvement:** Smaller editor and front-end scripts: unused code and icon files are no longer included.
 * **Improvement:** The player scripts now have prefixed names and their real version numbers.
+* **Removed:** The empty English (en_US) language files.
 * **Removed:** The Black Friday 2026 deal page and banner. The sale has ended.
 * **Readme:** New External services section, build steps naming the exact source of each release, and tested up to WordPress 7.2.
 
@@ -285,7 +288,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Update SDK
 
 = 1.1.2 =
-* Fix license issue.
+* Fix Pro license issue.
 
 = 1.1.1 =
 * Fix align issue.
@@ -294,7 +297,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Support .lottie file.
 
 = 1.0.9 =
-* License activation problem fix.
+* Fix Pro license activation.
 
 = 1.0.8 =
 * Fix Play animation when visible.
@@ -303,13 +306,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Fix Control showing for a moment.
 
 = 1.0.6 =
-* Added license activation system.
+* Added Pro license activation.
 
 = 1.0.5 =
 * Fix free-pro activation conflict.
 
 = 1.0.4 =
-* Add shortcode feature
+* Add shortcode feature (Pro)
 
 = 1.0.3 =
 * Add translate feature
@@ -318,7 +321,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Not load scripts if block not used.
 
 = 1.0.1 =
-* Add Scroll relative to container interactivity.
+* Add Scroll relative to container interactivity (Pro).
 
 = 1.0.0 =
 * Initial Release.
@@ -331,7 +334,7 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 * **Plugin source code:** [https://github.com/bPlugins/lottie-player](https://github.com/bPlugins/lottie-player)
 * **Source of each release:** every release from 1.5.0 on has a [tag](https://github.com/bPlugins/lottie-player/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
-* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.0](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.0). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.1](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.1). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
 
@@ -388,14 +391,17 @@ The block plays the animation file you choose. If you enter the address of a fil
 
 This plugin bundles the following third-party JavaScript/PHP libraries.
 
-= @dotlottie/player-component =
+= @dotlottie/player-component 2.7.12 =
 * **Source:** https://www.npmjs.com/package/@dotlottie/player-component
 * **GitHub:** https://github.com/dotlottie/player-component
-* **License:** MIT – [https://github.com/dotlottie/player-component/blob/master/LICENSE](https://github.com/dotlottie/player-component/blob/master/LICENSE)
-* **Purpose:** Web component used to render and play dotLottie animations in the editor and front end.
+* **License:** MIT – [https://github.com/dotlottie/player-component/blob/master/LICENSE](https://github.com/dotlottie/player-component/blob/master/LICENSE) (copy in `public/js/dotlottie-player/LICENSE`)
+* **Purpose:** The `<dotlottie-player>` web component that plays the animations in the editor and on the front end.
+* **Files:** `public/js/dotlottie-player/` holds the package's `dist/*.mjs` ES modules that the player uses with the light SVG renderer, renamed to `.js` (with their import paths) so every server sends them as JavaScript. Nothing else is changed. `public/js/dotlottie-player-loader.js` loads them only where a player is shown.
+* **Includes:** lottie-web 5.12.2, light SVG build without expressions (MIT), lit (BSD-3-Clause), @dotlottie/common (MIT), howler (MIT) and xstate (MIT).
+* **Why this version:** the package is deprecated in favour of @lottiefiles/dotlottie-wc. 2.7.12 is its last release and keeps the `<dotlottie-player>` element and `getLottie()`, which lottie-interactivity and saved blocks rely on.
 
-= @lottiefiles/lottie-interactivity =
-* **Source:** https://www.npmjs.com/package/@lottiefiles/lottie-interactivity
+= @lottiefiles/lottie-interactivity 1.6.2 =
+* **Source:** https://www.npmjs.com/package/@lottiefiles/lottie-interactivity (`public/js/lottie-interactivity.min.js` is its `dist/lottie-interactivity.min.js`)
 * **GitHub:** https://github.com/LottieFiles/lottie-interactivity
 * **License:** MIT – [https://github.com/LottieFiles/lottie-interactivity/blob/master/LICENSE](https://github.com/LottieFiles/lottie-interactivity/blob/master/LICENSE)
 * **Purpose:** Adds scroll and cursor interactivity to Lottie animations.
@@ -405,6 +411,16 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shows the optional usage-tracking opt-in. Nothing about your site is sent before an administrator opts in; see **Usage tracking** under External services.
+
+= react-router 7.18.7 =
+* **Source:** https://www.npmjs.com/package/react-router
+* **License:** MIT – [https://github.com/remix-run/react-router/blob/main/LICENSE.md](https://github.com/remix-run/react-router/blob/main/LICENSE.md)
+* **Purpose:** Page navigation inside the admin dashboard, compiled into `build/admin/dashboard.js`.
+
+= immer 11 =
+* **Source:** https://www.npmjs.com/package/immer
+* **License:** MIT – [https://github.com/immerjs/immer/blob/main/LICENSE](https://github.com/immerjs/immer/blob/main/LICENSE)
+* **Purpose:** Updates nested block settings in the editor, compiled into `build/index.js`.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

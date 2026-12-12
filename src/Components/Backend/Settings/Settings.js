@@ -4,7 +4,13 @@ import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/b
 import { TabPanel, PanelBody, TextControl, __experimentalNumberControl as NumberControl, ToggleControl, RangeControl, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { produce } from 'immer';
 
-import { Label, ColorControl, BtnGroup, HelpPanel, InlineMediaUpload, Notice } from '../../../../../bpl-tools/Components';
+// Each component by path: the Components index would also bring in every other component
+import Label from '../../../../../bpl-tools/Components/Label/Label';
+import { ColorControl } from '../../../../../bpl-tools/Components/ColorControl/ColorControl';
+import BtnGroup from '../../../../../bpl-tools/Components/BtnGroup/BtnGroup';
+import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
+import { InlineMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
+import Notice from '../../../../../bpl-tools/Components/Notice';
 import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';

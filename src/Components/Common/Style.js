@@ -1,4 +1,4 @@
-import { isValidCSS } from '../../../../bpl-tools/utils/getCSS';
+import { isValidCSS } from '../../utils/sanitize';
 
 import { prefix } from '../../utils/data';
 

@@ -1,9 +1,9 @@
 name: Checks
 
 # Reusable workflow — the quality gates for a SHIPPING tree (the `testing`
-# branch or a release tag). It never builds: the tree it receives is exactly
-# what ships, so what it tests is what users get. `tests/` rides along on the
-# testing branch and is stripped from the release zip.
+# branch or a release tag). It never builds. The public source (src/, package.json,
+# build configs) and tests/ ride along on the testing branch; .github/actions/ship-tree
+# removes the source first, so what it tests is what users get.
 #
 # Called by testing.yml and release.yml. Never triggers on its own.
 #
@@ -68,6 +68,11 @@ jobs:
           path: ${{ inputs.slug }}
           persist-credentials: false
 
+      - name: Reduce to the shipping tree
+        uses: ./embed-lottie-player/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -129,6 +134,11 @@ jobs:
           path: ${{ inputs.slug }}
           persist-credentials: false
 
+      - name: Reduce to the shipping tree
+        uses: ./embed-lottie-player/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
+
       - name: Run Plugin Check
         uses: WordPress/plugin-check-action@v1
         continue-on-error: ${{ !inputs.plugin_check_blocking }}
@@ -157,6 +167,11 @@ jobs:
           ref: ${{ inputs.ref }}
           path: ${{ inputs.slug }}
           persist-credentials: false
+
+      - name: Reduce to the shipping tree
+        uses: ./embed-lottie-player/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
 
       - name: Start WordPress (wp-env, PHP ${{ matrix.php }})
         uses: ./embed-lottie-player/.github/actions/wp-env   # literal: `uses` can't take an expression; = ./<slug>/...
@@ -247,6 +262,11 @@ jobs:
           path: ${{ inputs.slug }}
           persist-credentials: false
 
+      - name: Reduce to the shipping tree
+        uses: ./embed-lottie-player/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
+
       # PHPUnit + the Yoast polyfills are installed on the runner (same PHP as the
       # container) into tests/php/vendor, which the plugin mount carries into wp-env.
       - name: Setup PHP
@@ -327,6 +347,11 @@ jobs:
           ref: ${{ inputs.ref }}
           path: ${{ inputs.slug }}
           persist-credentials: false
+
+      - name: Reduce to the shipping tree
+        uses: ./embed-lottie-player/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
 
       - name: Start WordPress (wp-env, PHP 8.3)
         uses: ./embed-lottie-player/.github/actions/wp-env   # literal: `uses` can't take an expression; = ./<slug>/...

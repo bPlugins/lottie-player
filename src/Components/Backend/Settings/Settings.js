@@ -4,15 +4,13 @@ import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/b
 import { TabPanel, PanelBody, TextControl, __experimentalNumberControl as NumberControl, ToggleControl, RangeControl, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { produce } from 'immer';
 
-import { Label, ColorControl, BtnGroup, HelpPanel, InlineMediaUpload, BBlocksAds, Notice } from '../../../../../bpl-tools/Components';
-import { AdvertiseCard, PremiumBadge, PremiumPanel } from '../../../../../bpl-tools/ProControls';
+import { Label, ColorControl, BtnGroup, HelpPanel, InlineMediaUpload, Notice } from '../../../../../bpl-tools/Components';
 import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';
 
-import { modes, directions, interactivities, freeInteractivities, generalStyleTabs } from '../../../utils/options';
+import { modes, directions, interactivities, generalStyleTabs } from '../../../utils/options';
 import { actionsOnInteractivityChange } from '../../../utils/functions';
-import { pricingUrl } from '../../../utils/data';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const { playerAlign, file, isControls, isAutoplay, isLoop, isHover, mode, direction, count, speed, description, isLazyLoad, isReducedMotion, link, isLinkInNewTab, interactivity, interactivityActions, width, background, controlsHeight, controlsBG, controlsIconColor, controlsIconHoverColor, controlsIconActiveColor, controlsTrackColor, controlsThumbColor } = attributes;
@@ -22,16 +20,8 @@ const Settings = ({ attributes, setAttributes }) => {
 		initialOpen: false
 	}
 
-	// Pro interactivities stay visible but can't be picked in the free version
-	const interactivityOptions = interactivities.map(option => freeInteractivities.includes(option.value) ? option : { ...option, label: `${option.label} (${__('Pro', 'embed-lottie-player')})`, disabled: true });
-
 	return <>
 		<InspectorControls>
-			<div className='bPlInspectorInfo'>
-				<BBlocksAds />
-			</div>
-
-
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
 				{'general' === tab.name && <>
 					<HelpPanel slug='embed-lottie-player' docsLink='https://bplugins.com/docs/lottie-player/' />
@@ -63,21 +53,15 @@ const Settings = ({ attributes, setAttributes }) => {
 						<Notice>{__('If you want to link the player, enter the link here. Otherwise, leave as blank.', 'embed-lottie-player')}</Notice>
 
 						<ToggleControl className='mt20' label={__('Open link in a new tab', 'embed-lottie-player')} checked={isLinkInNewTab} onChange={val => setAttributes({ isLinkInNewTab: val })} />
-
-						<Notice status='premium' isIcon={true}>{__('Unlock interval between loops, play segment, scroll & cursor interactivity and caption with Premium version.', 'embed-lottie-player')}</Notice>
 					</PanelBody>
 
 
 					<PanelBody title={__('Interactivity', 'embed-lottie-player')} {...panelBodyIF}>
-						<SelectControl label={__('Interactivity:', 'embed-lottie-player')} value={interactivity} onChange={val => {
-							if (!freeInteractivities.includes(val)) return;
-
-							setAttributes({
-								interactivity: val,
-								interactivityMode: 'playAnimationWhenVisible' === val ? 'scroll' : '',
-								interactivityActions: actionsOnInteractivityChange(val)
-							});
-						}} options={interactivityOptions} />
+						<SelectControl label={__('Interactivity:', 'embed-lottie-player')} value={interactivity} onChange={val => setAttributes({
+							interactivity: val,
+							interactivityMode: 'playAnimationWhenVisible' === val ? 'scroll' : '',
+							interactivityActions: actionsOnInteractivityChange(val)
+						})} options={interactivities} />
 
 						<Notice>{__('Interactivity will not working in backend(editor).', 'embed-lottie-player')}</Notice>
 
@@ -90,16 +74,6 @@ const Settings = ({ attributes, setAttributes }) => {
 
 							<Notice>{sprintf(/* translators: %s: Viewport offset percentage. */ __('Play animation when lottie player reached at %s %% of viewport', 'embed-lottie-player'), interactivityActions?.[0]?.visibility?.[0] * 100)}</Notice>
 						</>}
-
-						<Notice status='premium' isIcon={true}>{__('Sync with scroll, scroll relative to container, scroll with offset, cursor position and movement, and play on click are available in the Premium version.', 'embed-lottie-player')}</Notice>
-					</PanelBody>
-
-
-					<PanelBody title={<>
-						{__('Caption', 'embed-lottie-player')}
-						<PremiumBadge />
-					</>} {...panelBodyIF}>
-						<PremiumPanel title={__('Lottie Caption', 'embed-lottie-player')} description={__('Add engaging captions to your animations - control text, alignment, typography, colors & spacing to match your brand.', 'embed-lottie-player')} pricingUrl={pricingUrl} />
 					</PanelBody>
 
 
@@ -144,9 +118,6 @@ const Settings = ({ attributes, setAttributes }) => {
 					</PanelBody>}
 				</>}
 			</>}</TabPanel>
-
-
-			<AdvertiseCard planLink={pricingUrl} />
 		</InspectorControls>
 
 

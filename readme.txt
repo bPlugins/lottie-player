@@ -3,11 +3,11 @@ Contributors: bplugins, abuhayat, charlescormier, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, lottie, animations, motion, Gutenberg block
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.4.1
+Tested up to: 7.2
+Stable tag: 1.5.0
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics.
 
@@ -23,7 +23,7 @@ This WordPress plugin empowers you to easily integrate Lottie animations into yo
 
 You can easily configure controls, autoplay, looping, hover, playback mode, direction, count, speed, links, and player alignment to seamlessly integrate animations into your website pages. Upload both .json and .lottie file formats directly from the media library, lazy load the player for faster pages, respect visitors' reduced motion preference, and describe the animation for screen reader users - all for free.
 
-With the pro version, unlock advanced functionalities including interactivity options like scroll synchronization, cursor movement effects, and click-triggered animations. Play a specific segment of the animation with start and end frames, and set an interval between animation loops for precise control over animation behavior.
+The Pro version adds interactivity options like scroll synchronization, cursor movement effects, and click-triggered animations. Play a specific segment of the animation with start and end frames, and set an interval between animation loops for precise control over animation behavior.
 
 Additionally, you can display captions below the player and customize their appearance with various styling options including text alignment, typography, colors, padding, and margins.
 
@@ -84,7 +84,7 @@ With its features, this plugin offers a comprehensive solution for integrating a
 
 ### How to use Lottie Player
 - First, install the Lottie Player block plugin.
-- Add the Lottie Player block from the block category called "Widgets" in the Gutenberg editor.
+- Add the Lottie Player block from the block category called "Lottie Player Block" in the Gutenberg editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
@@ -155,7 +155,7 @@ This plugin provides 1 block.
 ### Download & Upload:
 1. Download the **Lottie Player** block plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`lottie-player.zip`** file and click on **Install Now**
+3. Click on **Upload Plugin** and choose the **`embed-lottie-player.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 ### Manually:
@@ -207,10 +207,25 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 1. Default
 2. Without Controls
 3. Customize Player and Controls
-3. Settings
+4. Settings
 
 
 == Changelog ==
+
+= 1.5.0 - 12 Dec 2026 =
+* **Security:** Block width, control height and colour values are now checked more strictly before they are used in the player's styles, so they can no longer add other CSS to the page.
+* **Security:** A usage-tracking opt-in link that did not start on this site's opt-in screen now asks the administrator to confirm, and saves nothing until they do.
+* **Fix:** Deleting the plugin no longer ends in an error when Embed Lottie Player Pro was active while the plugin was deactivated.
+* **Update:** Freemius Lite SDK 2.3.0. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them.
+* **Improvement:** The block's sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.
+* **Improvement:** The block settings show only the free options. The Pro options, badges and upgrade notices are no longer in the editor.
+* **Improvement:** Blocks saved with Pro keep their interactivity and loop interval while only the free plugin is active.
+* **Improvement:** The dashboard loads nothing from other sites: the pricing details, images and fonts are bundled, and the demos, tutorial video and checkout open in a new tab.
+* **Improvement:** The dashboard no longer hides other plugins' admin notices, and Our Plugins links to the plugin installer instead of installing plugins itself.
+* **Improvement:** Smaller editor script: unused code and icon files are no longer included.
+* **Improvement:** The player scripts now have prefixed names and their real version numbers.
+* **Removed:** The Black Friday 2026 deal page and banner. The sale has ended.
+* **Readme:** New External services section, build steps naming the exact source of each release, and tested up to WordPress 7.2.
 
 = 1.4.1 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard and plugin page links updated.
@@ -314,16 +329,59 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/lottie-player](https://github.com/bPlugins/lottie-player)
-* **Shared components that `src` imports:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+* **Source of each release:** every release from 1.5.0 on has a [tag](https://github.com/bPlugins/lottie-player/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.0](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.0). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
 
-1. Download or clone both repositories above, and put the plugin folder and the `bpl-tools` folder side by side in the same parent folder.
+1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `embed-lottie-player` and `bpl-tools` folders side by side in the same parent folder.
 2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
-3. In the plugin folder, run `npm install`, then `npm run build`.
+3. In `embed-lottie-player`, run `npm install`, then `npm run build`.
 4. The compiled files are written to `build`.
 
 You can also report bugs and contribute on GitHub.
+
+
+== External services ==
+
+This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
+
+= Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com) =
+Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
+
+* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com, and from then on your web server tells api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through) when the plugin is activated or deactivated.
+* **Data sent:** With the opt-in: the administrator's first and last name and email address, the site's name, site address and admin address, the WordPress, PHP and plugin versions, an anonymous ID for the site, and whether they allowed marketing emails. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID.
+* **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
+* **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
+* **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
+
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy the Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages of the plugin's dashboard (Tools > Lottie Player, administrators only) open the checkout in a new browser tab. The plugin loads no Freemius script for this.
+
+* **When:** Only when an administrator clicks a buy button.
+* **Data sent:** The plan and number of sites chosen, and what is typed into the checkout (such as name, email address and payment details), which goes directly to Freemius. The browser opens the checkout, so Freemius also receives the IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
+
+= Demo site (lpb.bplugins.com) =
+The **Demos** page of the plugin's dashboard links to demo pages. The dashboard itself loads nothing from the demo site; a demo opens on the demo site in a new browser tab.
+
+* **When:** Only when an administrator clicks a demo.
+* **Data sent:** The browser opens the demo page, so the demo site receives the IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= YouTube (youtube.com) =
+The plugin's dashboard links to a tutorial video on YouTube. Nothing is embedded: the dashboard shows a thumbnail bundled with the plugin.
+
+* **When:** Only when an administrator clicks the video, which opens it on YouTube in a new tab.
+* **Data sent:** The browser opens the YouTube page, which receives the IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://www.youtube.com/t/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+= Your Lottie files =
+The block plays the animation file you choose. If you enter the address of a file on another site (for example a LottieFiles URL) instead of uploading it to your media library, the browser of everyone who views the page, in the editor and on your site, loads the file from that site, which receives their IP address and browser details.
 
 
 == Third-Party Libraries ==
@@ -346,11 +404,9 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** [https://bplugins.com/](https://bplugins.com/)
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/) and [Freemius Privacy Policy](https://freemius.com/privacy/).
+* **Purpose:** Shows the optional usage-tracking opt-in. Nothing about your site is sent before an administrator opts in; see **Usage tracking** under External services.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* Purpose: Shared library of the admin dashboard components and block editor controls. In this plugin it makes no requests of its own; the dashboard's links are listed under External services.

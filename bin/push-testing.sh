@@ -10,6 +10,7 @@
 set -euo pipefail
 
 SHIP=(build includes languages public vendor index.php plugin.php readme.txt)   # keep in sync with package.json "zip"
+SOURCE=(src .eslintrc.js babel.config.js package.json webpack.config.js)   # source and build tools: on testing and in the release tag (public), never in the zip
 CI=(.github tests phpcs.xml.dist)                             # workflows + tests ride along; release.yml strips them from the zip
 SRC_BRANCH=development
 DST_BRANCH=testing
@@ -31,7 +32,12 @@ STABLE=$(grep -m1 -iE '^[[:space:]]*Stable tag:' readme.txt | sed -E 's/.*Stable
 CONST=$(grep -m1 -E "define\( *'[A-Z_]+_VERSION'" "$MAIN_FILE" | grep -oE "'[0-9]+\.[0-9]+\.[0-9]+'" | tr -d "'")   # cache-busts the assets
 [ -z "$CONST" ] || [ "$CONST" = "$VERSION" ] || { echo "✖ $MAIN_FILE _VERSION define ($CONST) ≠ Version header ($VERSION) — update the define too"; exit 1; }
 [ -f build/index.asset.php ] || { echo "✖ build/ is missing or stale — run: npm run bundle"; exit 1; }
-for p in "${SHIP[@]}"; do [ -e "$p" ] || { echo "✖ Shipping path missing: $p"; exit 1; }; done
+for p in "${SHIP[@]}" "${SOURCE[@]}"; do [ -e "$p" ] || { echo "✖ Shipping path missing: $p"; exit 1; }; done
+
+# build/ must come from a released bpl-tools version, so it can be rebuilt from the public
+# source (recorded by `npm run ship` in .bpl-tools-ref and readme.txt)
+[ -f ../bpl-tools/bin/source-ref.sh ] || { echo "✖ ../bpl-tools/bin/source-ref.sh not found — check out bpl-tools next to this plugin"; exit 1; }
+bash ../bpl-tools/bin/source-ref.sh verify
 
 src_sha=$(git rev-parse --short HEAD)
 git fetch -q origin
@@ -54,7 +60,10 @@ fi
 # (git archive, not cp: untracked or ignored files in the working folder never
 # reach testing, so the tested tree is exactly HEAD)
 find "$WT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-git archive --format=tar HEAD -- "${SHIP[@]}" "${CI[@]}" | tar -x -C "$WT"
+git archive --format=tar HEAD -- "${SHIP[@]}" "${SOURCE[@]}" "${CI[@]}" | tar -x -C "$WT"
+# GitHub's "Source code" downloads of a release tag leave these out. Written here, not on
+# development: the git archive above obeys export-ignore and would drop the CI files.
+printf '.github export-ignore\ntests export-ignore\nphpcs.xml.dist export-ignore\n.gitignore export-ignore\n.gitattributes export-ignore\n' > "$WT/.gitattributes"
 printf 'node_modules\n*.zip\n.DS_Store\n' > "$WT/.gitignore"   # stripped again from the release zip
 
 cd "$WT"

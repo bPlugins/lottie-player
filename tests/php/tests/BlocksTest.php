@@ -33,16 +33,16 @@ class BlocksTest extends WP_UnitTestCase {
 
 		$this->assertInstanceOf( WP_Block_Type::class, $block );
 		$this->assertTrue( $block->is_dynamic(), 'lpb/lottie-player renders through render.php' );
-		$this->assertContains( 'dotLottiePlayer', $block->script_handles );
-		$this->assertContains( 'lottieInteractivity', $block->view_script_handles );
+		$this->assertContains( 'embed-lottie-player-dotlottie', $block->script_handles );
+		$this->assertContains( 'embed-lottie-player-interactivity', $block->view_script_handles );
 	}
 
 	public function test_player_scripts_are_registered() {
 		do_action( 'enqueue_block_assets' );
 
-		$this->assertTrue( wp_script_is( 'dotLottiePlayer', 'registered' ) );
-		$this->assertTrue( wp_script_is( 'lottieInteractivity', 'registered' ) );
-		$this->assertContains( 'dotLottiePlayer', wp_scripts()->registered['lottieInteractivity']->deps );
+		$this->assertTrue( wp_script_is( 'embed-lottie-player-dotlottie', 'registered' ) );
+		$this->assertTrue( wp_script_is( 'embed-lottie-player-interactivity', 'registered' ) );
+		$this->assertContains( 'embed-lottie-player-dotlottie', wp_scripts()->registered['embed-lottie-player-interactivity']->deps );
 	}
 
 	public function test_renders_wrapper_with_unique_id_and_defaults() {
@@ -53,7 +53,7 @@ class BlocksTest extends WP_UnitTestCase {
 		$this->assertNotSame( $m[1][0], $m[1][1], 'Every instance gets its own id' );
 
 		$data = $this->renderAttributes( [] );
-		$this->assertStringEndsWith( '.json', $data['file'], 'block.json defaults reach the front end' );
+		$this->assertSame( LPB_DIR_URL . 'public/animations/default.json', $data['file'], 'The bundled default animation reaches the front end' );
 		$this->assertFalse( $data['isLazyLoad'] );
 		$this->assertFalse( $data['isReducedMotion'] );
 		$this->assertSame( [ 'enabled' => false, 'start' => 0, 'end' => 0 ], $data['segment'] );

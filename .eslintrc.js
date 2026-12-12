@@ -18,9 +18,7 @@ module.exports = {
 		wp: 'readonly',
 		jQuery: 'readonly',
 		wpApiSettings: 'readonly',
-		LottieInteractivity: 'readonly',
-		lpbpipecheck: 'readonly',
-		lpbpricingurl: 'readonly'
+		LottieInteractivity: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

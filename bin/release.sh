@@ -5,14 +5,16 @@
 # After the `testing` branch is green:
 #   1. checks the testing tree still matches development's shipping files
 #   2. checks the latest testing.yml run on GitHub succeeded (if `gh` is installed)
-#   3. tags the `testing` commit with the plugin version (e.g. 1.4.1) and pushes the tag
-#      → release.yml re-runs the checks and deploys
+#   3. confirms the bpl-tools version build/ came from is tagged on GitHub (see .bpl-tools-ref),
+#      then tags the `testing` commit with the plugin version (e.g. 1.5.0) and pushes the tag
+#      → release.yml re-runs the checks and publishes a GitHub Release (WordPress.org only when the WPORG_DEPLOY repo variable is "true")
 #   4. fast-forwards `main` to `development` (main = released source)
 #
 # Run from `development` with a clean tree.
 set -euo pipefail
 
 SHIP=(build includes languages public vendor index.php plugin.php readme.txt)   # keep in sync with package.json "zip"
+SOURCE=(src .eslintrc.js babel.config.js package.json webpack.config.js)   # source and build tools: on testing and in the release tag (public), never in the zip
 SRC_BRANCH=development
 TEST_BRANCH=testing
 MAIN_BRANCH=main
@@ -43,9 +45,9 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$SRC_BRANCH")" ]; then
 fi
 
 # ---- 1. testing must contain exactly these shipping files ----------------------
-if ! git diff --quiet "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}"; then
+if ! git diff --quiet "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}" "${SOURCE[@]}"; then
 	echo "✖ origin/$TEST_BRANCH is out of date with development's shipping files:"
-	git diff --stat "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}" | tail -n 15
+	git diff --stat "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}" "${SOURCE[@]}" | tail -n 15
 	echo "  Run: npm run push:testing  (then wait for green)"; exit 1
 fi
 test_sha=$(git rev-parse "origin/$TEST_BRANCH")
@@ -71,6 +73,10 @@ else
 	read -r -p "  Is the latest testing run green? [y/N] " yn
 	case "$yn" in y|Y|yes|YES) ;; *) exit 1 ;; esac
 fi
+
+# build/ must come from a bpl-tools version that is on GitHub (recorded in .bpl-tools-ref by
+# `npm run ship`), so this release can be rebuilt from the public source
+bash ../bpl-tools/bin/source-ref.sh confirm
 
 # ---- 3. tag the testing commit --------------------------------------------------
 git tag -a "$VERSION" -m "Release $VERSION" "$test_sha"

@@ -15,18 +15,9 @@ export const directions = [
 	{ label: __('Backward', 'embed-lottie-player'), value: -1, icon: __('Backward', 'embed-lottie-player') }
 ];
 
-// Only these run in the free version, the rest are listed as Pro
-export const freeInteractivities = ['noInteractivity', 'playAnimationWhenVisible'];
-
 export const interactivities = [
 	{ label: __('No Interactivity', 'embed-lottie-player'), value: 'noInteractivity' },
-	{ label: __('Play animation when visible', 'embed-lottie-player'), value: 'playAnimationWhenVisible' },
-	{ label: __('Sync with scroll', 'embed-lottie-player'), value: 'syncWithScroll' },
-	{ label: __('Scroll relative to container', 'embed-lottie-player'), value: 'scrollRelativeToContainer' },
-	{ label: __('Scroll with offset', 'embed-lottie-player'), value: 'scrollWithOffset' },
-	{ label: __('Sync animation with cursor position', 'embed-lottie-player'), value: 'syncAnimationWithCursorPosition' },
-	{ label: __('Sync animation with cursor horizontal movement', 'embed-lottie-player'), value: 'syncAnimationWithCursorHorizontalMovement' },
-	{ label: __('Play animation on click', 'embed-lottie-player'), value: 'playAnimationOnClick' }
+	{ label: __('Play animation when visible', 'embed-lottie-player'), value: 'playAnimationWhenVisible' }
 ];
 
 export const generalStyleTabs = [

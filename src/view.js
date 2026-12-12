@@ -4,12 +4,8 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
 import DotLottiePlayer from './Components/Common/DotLottiePlayer';
-import { toggleAttr } from './utils/functions';
 import { prefix } from './utils/data';
 import { sanitizeURL } from '../../bpl-tools/utils/common';
-
-// Only this interactivity runs in the free version
-const viewInteractivities = ['playAnimationWhenVisible'];
 
 document.addEventListener('DOMContentLoaded', () => {
 	const playerEls = document.querySelectorAll('.wp-block-lpb-lottie-player');
@@ -46,43 +42,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const RenderLottiePlayer = ({ attributes, id }) => {
 	const link = sanitizeURL(attributes.link); // null for javascript:, data:, etc.
-	const { isControls, isAutoplay, isLoop, isHover, count, isLinkInNewTab, interactivity, interactivityMode, interactivityActions, isReducedMotion } = attributes;
+	const { isAutoplay, isLinkInNewTab, interactivity, interactivityMode, interactivityActions, isReducedMotion } = attributes;
 
 	const lottieEl = useRef(null);
 
 	// Respect visitors reduced motion preference
 	const prefersReducedMotion = isReducedMotion && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
-	useEffect(() => {
-		const lottiePlayer = document.querySelector(`#${id} .${prefix} lottie-player`);
-
-		const loopCount = 0 < count ? count : true;
-		const loopVal = isLoop ? loopCount : false;
-
-		toggleAttr(lottiePlayer, isControls, 'controls', '');
-		toggleAttr(lottiePlayer, isAutoplay && !prefersReducedMotion, 'autoplay', '');
-		toggleAttr(lottiePlayer, isLoop, 'loop', loopVal);
-		toggleAttr(lottiePlayer, isHover, 'hover', '');
-	}, []);
-
 	// Reduced motion overrides autoplay for the player element
 	const playerAttributes = { ...attributes, isAutoplay: isAutoplay && !prefersReducedMotion };
 
-	// Interactivity (Play animation when visible)
+	// Interactivity: runs the saved mode and actions, a mode without actions does nothing
 	useEffect(() => {
 		const player = lottieEl?.current;
 
 		// Motion driven interactivity is disabled under reduced motion
 		if (prefersReducedMotion) return;
 
-		if (player && viewInteractivities.includes(interactivity) && window.LottieInteractivity) {
+		const hasActions = interactivityMode && Array.isArray(interactivityActions) && interactivityActions.length;
+
+		if (player && interactivity && 'noInteractivity' !== interactivity && hasActions && window.LottieInteractivity) {
 			player.addEventListener('ready', () => {
-				window.LottieInteractivity.create({
-					player: player.getLottie(),
-					container: `#${id}`,
-					mode: interactivityMode,
-					actions: interactivityActions
-				});
+				try {
+					window.LottieInteractivity.create({
+						player: player.getLottie(),
+						container: `#${id}`,
+						mode: interactivityMode,
+						actions: interactivityActions
+					});
+				} catch {
+					// A saved interactivity this player can't set up leaves the animation playing as is
+				}
 			});
 		}
 	}, [lottieEl?.current]);

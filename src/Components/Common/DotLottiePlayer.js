@@ -3,7 +3,7 @@ import { useEffect, forwardRef } from 'react';
 import { toggleAttr, labelAnimation } from '../../utils/functions';
 
 const DotLottiePlayer = ({ attributes }, ref) => {
-	const { file, isControls, isAutoplay, isLoop, isHover, mode, direction = 1, count, speed, background, description } = attributes;
+	const { file, isControls, isAutoplay, isLoop, isHover, mode, direction = 1, count, speed, intermission = 0, background, description } = attributes;
 
 	useEffect(() => {
 		if (ref?.current) {
@@ -29,7 +29,7 @@ const DotLottiePlayer = ({ attributes }, ref) => {
 		mode={mode}
 		speed={speed}
 		direction={direction}
-		intermission={0}
+		intermission={intermission * 1000}
 		background={background}
 		description={description || undefined}
 		role={description ? 'figure' : undefined}

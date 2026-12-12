@@ -11,7 +11,7 @@ import { prefix } from '../../utils/data';
 
 const Edit = props => {
 	const { attributes, setAttributes } = props;
-	const { file, isControls, isAutoplay, isLoop, isHover, mode, direction, count, speed, description, background } = attributes;
+	const { file, isControls, isAutoplay, isLoop, isHover, mode, direction, count, speed, intermission = 0, description, background } = attributes;
 
 	const blockProps = useBlockProps();
 
@@ -37,7 +37,7 @@ const Edit = props => {
 		toggleAttr(reInitPlayer, mode, 'mode', mode);
 		toggleAttr(reInitPlayer, speed, 'speed', speed);
 		toggleAttr(reInitPlayer, true, 'direction', direction);
-		toggleAttr(reInitPlayer, false, 'intermission', 0);
+		toggleAttr(reInitPlayer, true, 'intermission', intermission * 1000);
 		toggleAttr(reInitPlayer, background, 'background', background);
 		toggleAttr(reInitPlayer, description, 'description', description);
 		toggleAttr(reInitPlayer, description, 'aria-label', description);
@@ -46,7 +46,7 @@ const Edit = props => {
 
 		lottieWrapper ? lottieWrapper.appendChild(reInitPlayer) : '';
 		labelAnimation(reInitPlayer, description);
-	}, [file, isControls, isAutoplay, isLoop, isHover, mode, direction, count, speed, description, background]);
+	}, [file, isControls, isAutoplay, isLoop, isHover, mode, direction, count, speed, intermission, description, background]);
 
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} />

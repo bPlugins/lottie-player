@@ -4,14 +4,8 @@
 //  2. a post created through REST (no editor involved) pins the 1.4.0 behaviour:
 //     javascript: links never become a link, new-tab links are safe, the description
 //     labels the player, lazy players wait for the viewport, reduced motion stops autoplay
-const path = require('path');
+// The block's default animation is bundled with the plugin (public/animations/default.json), so no route is needed
 const { test, expect } = require('@playwright/test');
-
-// The default animation lives on lottiefiles.com; serve a local one so CI never depends on that CDN
-const FIXTURE = path.join(__dirname, '..', 'fixtures', 'animation.json');
-test.beforeEach(async ({ context }) => {
-	await context.route(/lottiefiles\.com\/.*\.json/, route => route.fulfill({ path: FIXTURE, contentType: 'application/json' }));
-});
 
 const block = attributes => `<!-- wp:lpb/lottie-player ${JSON.stringify(attributes)} /-->`;
 
@@ -134,7 +128,6 @@ test.describe('Lottie Player', () => {
 
 	test('reduced motion stops autoplay only where the block respects it', async ({ browser }) => {
 		const context = await browser.newContext({ reducedMotion: 'reduce', storageState: 'playwright/.auth/admin.json', baseURL: test.info().project.use.baseURL });
-		await context.route(/lottiefiles\.com\/.*\.json/, route => route.fulfill({ path: FIXTURE, contentType: 'application/json' }));
 		const page = await context.newPage();
 
 		const link = await createPost(page, 'E2E reduced motion', [

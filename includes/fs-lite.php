@@ -24,6 +24,7 @@ if ( ! function_exists( 'lpb_fs' ) ) {
 					'type'					=> 'plugin',
 					'public_key'			=> 'pk_8be5ff74d8f915918e0992c8de37c',
 					'is_premium'			=> false,
+					'icon'					=> LPB_DIR_URL . 'public/images/icon-128x128.png', // Opt-in screen; bundled, no remote image.
 					'menu'					=> [
 						'slug'			=> 'lottie-player',
 						'first-path'	=> 'tools.php?page=lottie-player',

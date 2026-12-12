@@ -4,7 +4,7 @@
   "name": "lpb/lottie-player",
   "title": "Lottie Player",
   "description": "Lottie player for display lottie files.",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "category": "LPBlock",
   "keywords": [
     "lottie player",
@@ -23,7 +23,7 @@
     },
     "file": {
       "type": "string",
-      "default": "https://assets4.lottiefiles.com/datafiles/zc3XRzudyWE36ZBJr7PIkkqq0PFIrIBgp4ojqShI/newAnimation.json"
+      "default": ""
     },
     "isControls": {
       "type": "boolean",
@@ -202,12 +202,11 @@
     "wp-api"
   ],
   "editorStyle": "file:./index.css",
-  "script": "dotLottiePlayer",
+  "script": "embed-lottie-player-dotlottie",
   "style": "file:./view.css",
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "wp-util",
-    "lottieInteractivity"
+    "embed-lottie-player-interactivity"
   ]
 }

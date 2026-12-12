@@ -18,9 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( function_exists( 'lpb_fs' ) ) {
-	// Embed Lottie Player Pro is active and provides the block, so this copy stays idle. It deactivates nothing.
-} else {
+// When Embed Lottie Player Pro is active it provides the block, so this copy stays idle. It deactivates nothing.
+if ( ! function_exists( 'lpb_fs' ) ) {
 	define( 'LPB_VERSION', '1.5.0' );
 	define( 'LPB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'LPB_DIR_PATH', plugin_dir_path( __FILE__ ) );

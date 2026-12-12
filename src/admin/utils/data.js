@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import { gutenbergTabIcon } from './icons';
 
@@ -21,7 +21,7 @@ export const bfcmBannerInfo = {
 	],
 	ctaText: __('Unlock PRO Features →', 'embed-lottie-player'),
 	ctaUrl: `https://bplugins.com/products/${webSlug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
-	endDate: '2026-12-05T23:59:59',
+	endDate: '2026-12-07T23:59:59Z',
 	colors: {
 		brandBg: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)',
 		brandBorder: '#bae6fd',
@@ -34,7 +34,7 @@ export const bfcmBannerInfo = {
 };
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', startUrl, adminUrl = '', licenseActiveNonce, currentUser = null } = info;
+	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', startUrl, adminUrl = '', licenseActiveNonce, currentUser = null, dealEndTime = 0, dealUrl = '', dealOffText = '' } = info;
 
 	return {
 		name: `Lottie Player`,
@@ -45,7 +45,25 @@ export const dashboardInfo = (info) => {
 		isPremium,
 		isBFCMDismissed,
 		dismissNonce,
-		bfcmBanner: bfcmBannerInfo,
+		// The end of the sale and the sale page come from PHP (LPB\Admin\Deal), so every promotion ends together and leads to the same page
+		bfcmBanner: {
+			...bfcmBannerInfo,
+			...(dealEndTime ? { endDate: new Date(dealEndTime).toISOString() } : {}),
+			...(dealUrl ? { ctaUrl: dealUrl, ctaNewTab: false } : {}),
+			// "45%" or "up to 60%", from LPB\Admin\Deal
+			...(dealOffText ? {
+				badgeText: sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__('Save %s', 'embed-lottie-player'),
+					dealOffText
+				),
+				description: sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__('Get %s off on Lottie Player Pro this Black Friday!<br />Unlock advanced scroll & cursor interactivity, play segments and styled captions.', 'embed-lottie-player'),
+					dealOffText
+				)
+			} : {})
+		},
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
@@ -112,6 +130,14 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '1.4.1 - 02 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Improvement:</strong> Admin dashboard and plugin page links updated.',
+				'<strong>Improvement:</strong> Fix minor issues.'
+			]
+		},
 		{
 			version: '1.4.0 - 26 Nov 2026',
 			type: 'security',
@@ -257,3 +283,70 @@ export const pricingInfo = {
 		selected: 3 // choose from licenses item
 	}
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (LPB\Admin\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Lottie Player',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'embed-lottie-player'),
+			licenses: pricingInfo.licenses,
+			featured: 'unlimited',
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock scroll and cursor interactivity, hover playback, playback modes and styled captions.', 'embed-lottie-player')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				tag: __('Best Value Deal', 'embed-lottie-player'),
+				items: [
+					{
+						title: __('Scroll and cursor interactivity', 'embed-lottie-player'),
+						description: __('Play the animation on scroll, cursor movement and more', 'embed-lottie-player')
+					},
+					{
+						title: __('Play on hover', 'embed-lottie-player'),
+						description: __('Start the animation when visitors hover over it', 'embed-lottie-player')
+					},
+					{
+						title: __('Playback modes and direction', 'embed-lottie-player'),
+						description: __('Normal or bounce playback, forward or backward', 'embed-lottie-player')
+					},
+					{
+						title: __('Speed, count and loop interval', 'embed-lottie-player'),
+						description: __('Set the speed, play count and pause between loops', 'embed-lottie-player')
+					},
+					{
+						title: __('Media Library uploads', 'embed-lottie-player'),
+						description: __('Use Lottie files from your own Media Library', 'embed-lottie-player')
+					},
+					{
+						title: __('Captions with styles', 'embed-lottie-player'),
+						description: __('Add a caption and style its typography', 'embed-lottie-player')
+					}
+				]
+			},
+			pricingUrl: `https://bplugins.com/products/${webSlug}/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'embed-lottie-player'),
+				endDate
+			)
+		}
+	};
+};

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Embed Lottie Player
  * Description: Embed Lottie player for display lottie files.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/lottie-player/
@@ -21,12 +21,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( function_exists( 'lpb_fs' ) ) {
 	lpb_fs()->set_basename( true, __FILE__ );
 } else {
-	define( 'LPB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.4.0' );
+	define( 'LPB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '1.4.1' );
 	define( 'LPB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'LPB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 	require_once LPB_DIR_PATH . 'includes/fs-lite.php';
 	require_once LPB_DIR_PATH . 'includes/admin/SubMenu.php';
+	require_once LPB_DIR_PATH . 'includes/admin/Deal.php';
 	require_once LPB_DIR_PATH . 'includes/mimes.php';
 
 	if ( ! class_exists( 'LPBPlugin' ) ) {
@@ -159,16 +160,16 @@ if ( function_exists( 'lpb_fs' ) ) {
 
 					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'embed-lottie-player' ) );
 
-					$isExpired = time() > strtotime( '2026-12-05 23:59:59' );
-					$isPremium = function_exists( 'lpb_fs' ) && lpb_fs()->can_use_premium_code();
-
-					if ( ! $isExpired && ! $isPremium ) {
-						$bfcmUrl = 'https://bplugins.com/products/lottie-player/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+					if ( \LPB\Admin\Deal::isActive() ) {
 						$links['bfcm-deal'] = sprintf(
-							'<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-							esc_url( $bfcmUrl ),
+							'<a href="%s" style="%s">%s</a>',
+							esc_url( \LPB\Admin\Deal::url() ),
 							'color: #dc2626; font-weight: 700;',
-							__( 'Upgrade to Pro & Save 45% This BFCM!', 'embed-lottie-player' )
+							sprintf(
+								/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+								__( 'Get Pro Now and Save %s in this BFCM!', 'embed-lottie-player' ),
+								\LPB\Admin\Deal::offText()
+							)
 						);
 					}
 				}
@@ -259,6 +260,9 @@ if ( function_exists( 'lpb_fs' ) ) {
 							'name' => wp_get_current_user()->display_name,
 						],
 						'startUrl' => admin_url( 'post-new.php?post_type=page&title=' . rawurlencode( 'Lottie Player' ) . '&content=' . rawurlencode( '<!-- wp:lpb/lottie-player /-->' ) . '&nonce=' . wp_create_nonce( 'lpbCreatePage' ) ),
+						'dealEndTime' => \LPB\Admin\Deal::endTime() * 1000,
+						'dealUrl' => \LPB\Admin\Deal::url(),
+						'dealOffText' => \LPB\Admin\Deal::offText(),
 						'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
 					]
 				);

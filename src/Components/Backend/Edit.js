@@ -34,7 +34,7 @@ const Edit = props => {
 		toggleAttr(reInitPlayer, isAutoplay, 'autoplay', '');
 		toggleAttr(reInitPlayer, isLoop, 'loop', loopVal);
 		toggleAttr(reInitPlayer, isHover, 'hover', '');
-		toggleAttr(reInitPlayer, mode, 'mode', mode);
+		toggleAttr(reInitPlayer, mode, 'playmode', mode);
 		toggleAttr(reInitPlayer, speed, 'speed', speed);
 		toggleAttr(reInitPlayer, true, 'direction', direction);
 		toggleAttr(reInitPlayer, true, 'intermission', intermission * 1000);
@@ -42,7 +42,7 @@ const Edit = props => {
 		toggleAttr(reInitPlayer, description, 'description', description);
 		toggleAttr(reInitPlayer, description, 'aria-label', description);
 		toggleAttr(reInitPlayer, description, 'role', 'figure');
-		toggleAttr(reInitPlayer, true, 'debug');
+		toggleAttr(reInitPlayer, true, 'light', ''); // lottie-web without expressions
 
 		lottieWrapper ? lottieWrapper.appendChild(reInitPlayer) : '';
 		labelAnimation(reInitPlayer, description);

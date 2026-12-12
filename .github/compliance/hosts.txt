@@ -12,6 +12,5 @@ wordpress.org         # "Rate us" review link in the block settings, opens in a 
 facebook.com          # "Join the community" link on the dashboard
 bit.ly                # Immer's minified error message text in the editor bundle, never loaded
 reactrouter.com       # React Router's error message text in the dashboard bundle, never loaded
-github.com            # licence comment and package metadata inside public/js/dotlottie-player.js
-dotlottie.com         # "homepage" package metadata inside public/js/dotlottie-player.js, never loaded
-npm.pkg.github.com    # "publishConfig" package metadata inside public/js/dotlottie-player.js, never loaded
+github.com            # "repository" package metadata inside public/js/dotlottie-player/dotlottie-player.js, never loaded
+dotlottie.io          # "homepage" package metadata inside public/js/dotlottie-player/dotlottie-player.js, never loaded

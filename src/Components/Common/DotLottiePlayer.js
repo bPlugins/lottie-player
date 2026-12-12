@@ -21,12 +21,13 @@ const DotLottiePlayer = ({ attributes }, ref) => {
 		labelAnimation(ref?.current, description);
 	}, [ref, description]);
 
+	// light: the lottie-web build without expressions, so an animation file can't run script on the page
 	return <dotlottie-player
 		ref={ref}
 		src={file}
 		autoplay
 		loop
-		mode={mode}
+		playmode={mode}
 		speed={speed}
 		direction={direction}
 		intermission={intermission * 1000}
@@ -34,7 +35,7 @@ const DotLottiePlayer = ({ attributes }, ref) => {
 		description={description || undefined}
 		role={description ? 'figure' : undefined}
 		aria-label={description || undefined}
-		debug
+		light=''
 	></dotlottie-player>
 }
 export default forwardRef(DotLottiePlayer);

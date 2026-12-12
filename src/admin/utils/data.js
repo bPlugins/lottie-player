@@ -86,16 +86,19 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'update',
 			list: [
 				'<strong>Security:</strong> Block width, control height and colour values are now checked more strictly before they are used in the player\'s styles, so they can no longer add other CSS to the page.',
+				'<strong>Security:</strong> The player now uses the lottie-web build without expressions, so a Lottie file can no longer run script on the page.',
 				'<strong>Security:</strong> A usage-tracking opt-in link that did not start on this site\'s opt-in screen now asks the administrator to confirm, and saves nothing until they do.',
 				'<strong>Fix:</strong> Deleting the plugin no longer ends in an error when Embed Lottie Player Pro was active while the plugin was deactivated.',
-				'<strong>Update:</strong> Freemius Lite SDK 2.3.0. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them.',
+				'<strong>Update:</strong> dotLottie player 2.7.12 (was 1.4.0) and lottie-interactivity 1.6.2. The player loads only on pages that show it, also with classic themes, and its debug mode is off.',
+				'<strong>Update:</strong> Freemius Lite SDK 2.3.1. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin\'s menu.',
 				'<strong>Improvement:</strong> The block\'s sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.',
 				'<strong>Improvement:</strong> The block settings show only the free options. The Pro options, badges and upgrade notices are no longer in the editor.',
 				'<strong>Improvement:</strong> Blocks saved with Pro keep their interactivity and loop interval while only the free plugin is active.',
-				'<strong>Improvement:</strong> The dashboard loads nothing from other sites: the pricing details, images and fonts are bundled, and the demos, tutorial video and checkout open in a new tab.',
+				'<strong>Improvement:</strong> The dashboard loads nothing from other sites: the pricing details and images are bundled, and the demos, tutorial video and checkout open in a new tab.',
 				'<strong>Improvement:</strong> The dashboard no longer hides other plugins\' admin notices, and Our Plugins links to the plugin installer instead of installing plugins itself.',
-				'<strong>Improvement:</strong> Smaller editor script: unused code and icon files are no longer included.',
+				'<strong>Improvement:</strong> Smaller editor and front-end scripts: unused code and icon files are no longer included.',
 				'<strong>Improvement:</strong> The player scripts now have prefixed names and their real version numbers.',
+				'<strong>Removed:</strong> The empty English (en_US) language files.',
 				'<strong>Removed:</strong> The Black Friday 2026 deal page and banner. The sale has ended.',
 				'<strong>Readme:</strong> New External services section, build steps naming the exact source of each release, and tested up to WordPress 7.2.'
 			]
@@ -211,13 +214,13 @@ export const demoInfo = {
 		},
 		{
 			icon: <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M0 416c0 17.7 14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384c-17.7 0-32 14.3-32 32zm128 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM320 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32-80c-32.8 0-61 19.7-73.3 48L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48zM192 128a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm73.3-64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64z' /></svg>,
-			title: __('Custom Controls & Caption (Pro)', 'embed-lottie-player'),
+			title: __('Custom Controls & Caption (caption in Pro)', 'embed-lottie-player'),
 			url: 'https://lpb.bplugins.com/demo/customize-player-controls-and-caption/',
 			category: 'Customization'
 		},
 		{
 			icon: <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'><path d='M0 55.2V426c0 12.2 9.9 22 22 22c6.3 0 12.4-2.7 16.6-7.5L121.2 346l58.1 116.3c7.9 15.8 27.1 22.2 42.9 14.3s22.2-27.1 14.3-42.9L179.8 320H297.9c12.2 0 22.1-9.9 22.1-22.1c0-6.3-2.7-12.3-7.4-16.5L38.6 37.9C34.3 34.1 28.9 32 23.2 32C10.4 32 0 42.4 0 55.2z' /></svg>,
-			title: __('Interactivity (Pro)', 'embed-lottie-player'),
+			title: __('Scroll Interactivity (Pro)', 'embed-lottie-player'),
 			url: 'https://lpb.bplugins.com/demo/interactivity/',
 			category: 'Interactive'
 		}

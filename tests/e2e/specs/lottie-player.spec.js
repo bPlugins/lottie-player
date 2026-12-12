@@ -72,7 +72,10 @@ test.describe('Lottie Player', () => {
 		await expect(wrapper).not.toHaveAttribute('data-attributes', /.+/); // view.js removes it once hydrated
 		const player = wrapper.locator('dotlottie-player');
 		await expect(player).toHaveAttribute('autoplay', '');
-		await expect.poll(() => player.evaluate(el => el.currentState), { message: 'the animation plays' }).toBe('playing');
+		// light = lottie-web without expressions, so an animation file can't run script
+		await expect(player).toHaveAttribute('light', '');
+		await expect(player).toHaveAttribute('playmode', 'normal');
+		await expect.poll(() => player.evaluate(el => el.getState?.().currentState), { message: 'the animation plays' }).toBe('playing');
 
 		expect(errors, 'uncaught JS errors in the editor or on the front end').toEqual([]);
 	});

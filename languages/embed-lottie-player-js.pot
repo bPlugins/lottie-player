@@ -3,96 +3,265 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/admin/utils/data.js:17
+#: build/index.js:1
+msgid "Player"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Controls"
+msgstr ""
+
+#: build/index.js:1
+msgid "Height:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icons Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icons Hover Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icons Active Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Track Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Thumb Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Player Alignment"
+msgstr ""
+
+#: build/index.js:1
+msgid "Player in left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Player in center"
+msgstr ""
+
+#: build/index.js:1
+msgid "Player in right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lottie file url:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter lottie file url"
+msgstr ""
+
+#: build/index.js:1
+msgid "Support only .json or .lottie file!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show Controls"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Autoplay"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Loop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mode:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Direction:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Count (Set 0 to infinite):"
+msgstr ""
+
+#: build/index.js:1
+msgid "Speed:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Link the player:"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"If you want to link the player, enter the link here. Otherwise, leave as "
+"blank."
+msgstr ""
+
+#: build/index.js:1
+msgid "Open link in a new tab"
+msgstr ""
+
+#: build/index.js:1
+msgid "Interactivity"
+msgstr ""
+
+#: build/index.js:1
+msgid "Interactivity:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Interactivity will not working in backend(editor)."
+msgstr ""
+
+#: build/index.js:1
+msgid "Offset (%)"
+msgstr ""
+
+#: build/index.js:1
+#. %s: Viewport offset percentage.
+msgid "Play animation when lottie player reached at %s %% of viewport"
+msgstr ""
+
+#: build/index.js:1
+msgid "Performance & Accessibility"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lazy Load"
+msgstr ""
+
+#: build/index.js:1
+msgid "Load the animation only when it is about to enter the viewport."
+msgstr ""
+
+#: build/index.js:1
+msgid "Respect Reduced Motion"
+msgstr ""
+
+#: build/index.js:1
+msgid ""
+"Disable autoplay and motion driven interactivity for visitors who prefer "
+"reduced motion."
+msgstr ""
+
+#: build/index.js:1
+msgid "Works only when Reduce Motion is on in the visitor's device settings."
+msgstr ""
+
+#: build/index.js:1
+msgid "Description:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Describe the animation for screen reader users."
+msgstr ""
+
+#: build/index.js:1
 msgid "Add Interactive Lottie Animations with Block Support"
 msgstr ""
 
-#: src/admin/utils/data.js:18
+#: build/index.js:1
 msgid ""
 "Embed any LottieFiles animations, .json or .dotlottie files to your "
 "WordPress Posts, Pages, Widgets, and more. This plugin is packed with many "
 "useful features. You can show your Lottie files exactly the way you want."
 msgstr ""
 
-#: src/admin/utils/data.js:181
+#: build/index.js:1
 msgid "View More Changelogs"
 msgstr ""
 
-#: src/admin/utils/data.js:190
+#: build/index.js:1
 msgid "Default Player"
 msgstr ""
 
-#: src/admin/utils/data.js:196
+#: build/index.js:1
 msgid "Without Controls & Caption"
 msgstr ""
 
-#: src/admin/utils/data.js:202
+#: build/index.js:1
 msgid "Bounce Mode"
 msgstr ""
 
-#: src/admin/utils/data.js:208
+#: build/index.js:1
 msgid "Backward Direction"
 msgstr ""
 
-#: src/admin/utils/data.js:214
-msgid "Custom Controls & Caption (Pro)"
+#: build/index.js:1
+msgid "Custom Controls & Caption (caption in Pro)"
 msgstr ""
 
-#: src/admin/utils/data.js:220
-msgid "Interactivity (Pro)"
+#: build/index.js:1
+msgid "Scroll Interactivity (Pro)"
 msgstr ""
 
-#: src/admin/utils/data.js:236
+#: build/index.js:1
 msgid "Buy Now ➜"
 msgstr ""
 
-#: src/admin/utils/data.js:42
+#: build/index.js:1
 msgid "Start Now"
 msgstr ""
 
-#: src/admin/utils/data.js:49
+#: build/index.js:1
 msgid "Animation"
 msgstr ""
 
-#: src/admin/utils/data.js:49
+#: build/index.js:1
 msgid "Interactive"
 msgstr ""
 
-#: src/admin/utils/data.js:50
+#: build/index.js:1
 msgid "Formats"
 msgstr ""
 
-#: src/admin/utils/data.js:60
+#: build/index.js:1
 msgid "Add the Lottie Player Block"
 msgstr ""
 
-#: src/admin/utils/data.js:61
+#: build/index.js:1
 msgid ""
 "Open the block editor on any post or page. Click the <strong>+</strong> "
 "icon or type <strong>/Lottie Player</strong> to find and insert the Lottie "
 "Player block."
 msgstr ""
 
-#: src/admin/utils/data.js:62
+#: build/index.js:1
 msgid "Open Editor"
 msgstr ""
 
-#: src/admin/utils/data.js:66
+#: build/index.js:1
 msgid "Add Your Animation File"
 msgstr ""
 
-#: src/admin/utils/data.js:67
+#: build/index.js:1
 msgid ""
 "Upload a <strong>.json</strong> or <strong>.lottie</strong> animation from "
 "the WordPress media library, or paste its URL into the <strong>Lottie file "
 "url</strong> field in the block settings sidebar."
 msgstr ""
 
-#: src/admin/utils/data.js:71
+#: build/index.js:1
 msgid "Configure Playback"
 msgstr ""
 
-#: src/admin/utils/data.js:72
+#: build/index.js:1
 msgid ""
 "Turn <strong>Autoplay</strong>, <strong>Loop</strong>, "
 "<strong>Hover</strong> and <strong>Show Controls</strong> on or off, and "
@@ -101,11 +270,11 @@ msgid ""
 "alignment, and color the control bar to match your design."
 msgstr ""
 
-#: src/admin/utils/data.js:76
+#: build/index.js:1
 msgid "Link & Publish"
 msgstr ""
 
-#: src/admin/utils/data.js:77
+#: build/index.js:1
 msgid ""
 "Optionally add a link to the player (in a new tab if you like) and play the "
 "animation when it becomes visible, then publish. Captions, play segments, "

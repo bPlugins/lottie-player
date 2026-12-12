@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, lottie, animations, motion, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -212,6 +212,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.4.1 - 02 Dec 2026 =
+* **Improvement:** Admin dashboard and plugin page links updated.
+* **Improvement:** Fix minor issues.
+
 = 1.4.0 - 26 Nov 2026 =
 * **Security:** Fixed a stored XSS where a Contributor could set the player link to a javascript: URL that ran a script when someone clicked the player (CWE-79). Links now only allow http, https, mailto and tel, checked on the server and again in the browser.
 * **Security:** Block settings are now encoded more strictly before they reach the page.
@@ -307,8 +311,19 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**Embed Lottie Player on GitHub**](https://github.com/bPlugins/lottie-player)
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
+
+* **Plugin source code:** [https://github.com/bPlugins/lottie-player](https://github.com/bPlugins/lottie-player)
+* **Shared components that `src` imports:** [https://github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+
+To build it yourself, with Node.js 20.19 or later:
+
+1. Download or clone both repositories above, and put the plugin folder and the `bpl-tools` folder side by side in the same parent folder.
+2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
+3. In the plugin folder, run `npm install`, then `npm run build`.
+4. The compiled files are written to `build`.
+
+You can also report bugs and contribute on GitHub.
 
 
 == Third-Party Libraries ==

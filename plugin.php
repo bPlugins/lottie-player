@@ -158,7 +158,8 @@ if ( ! function_exists( 'lpb_fs' ) ) {
 					wp_enqueue_style( 'lpb-admin-dashboard', LPB_DIR_URL . 'build/admin/dashboard.css', [], LPB_VERSION );
 
 					$asset_file = include LPB_DIR_PATH . 'build/admin/dashboard.asset.php';
-					wp_enqueue_script( 'lpb-admin-dashboard', LPB_DIR_URL . 'build/admin/dashboard.js', $asset_file['dependencies'], LPB_VERSION, true );
+					// wp-core-data: Our Plugins reads the installed plugins from the core data store, which WordPress before 6.9 doesn't load on every admin page
+					wp_enqueue_script( 'lpb-admin-dashboard', LPB_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset_file['dependencies'], [ 'wp-core-data' ] ), LPB_VERSION, true );
 					wp_set_script_translations( 'lpb-admin-dashboard', 'embed-lottie-player', LPB_DIR_PATH . 'languages' );
 				}
 			}

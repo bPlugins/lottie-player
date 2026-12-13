@@ -220,6 +220,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Fix:** Autoplay off, Loop off, the loop count, Play on hover and Reduce motion now always apply. A player that started after the page had loaded, for example with Lazy Load, could ignore them.
 * **Fix:** The block settings no longer fail to open in editors that have no post, such as the widget editors.
 * **Fix:** The animation now also plays in the Customizer's widgets panel.
+* **Fix:** The block settings have their styles back: tabs, spacing, labels and button groups.
+* **Fix:** The Our Plugins tab of the dashboard no longer fails on WordPress 6.5 to 6.8.
 * **Update:** dotLottie player 2.7.12 (was 1.4.0) and lottie-interactivity 1.6.2. The player loads only on pages that show it, also with classic themes, and its debug mode is off.
 * **Update:** Freemius Lite SDK 2.3.2. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin's menu.
 * **Improvement:** The block's sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.

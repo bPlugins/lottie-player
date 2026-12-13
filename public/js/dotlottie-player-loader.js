@@ -17,7 +17,8 @@
 
 	var start = function () {
 		var hasPlayer = document.querySelector( '.wp-block-lpb-lottie-player, dotlottie-player' );
-		var isEditor = window.frameElement || document.body.classList.contains( 'wp-admin' );
+		// wp.blocks is there in every block editor, also those outside wp-admin such as the Customizer's widgets panel
+		var isEditor = window.frameElement || document.body.classList.contains( 'wp-admin' ) || !! ( window.wp && window.wp.blocks );
 
 		if ( hasPlayer || isEditor ) {
 			import( player.href );

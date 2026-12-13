@@ -1,0 +1,3 @@
+// The shared editor styles of bpl-tools (tab panel, panel spacing, labels, button groups, block icon).
+// The block imports its bpl-tools components one by one, so they don't come with the Components barrel.
+@import '../../bpl-tools/Components/style.scss';

@@ -197,10 +197,7 @@
       "preview": true
     }
   },
-  "editorScript": [
-    "file:./index.js",
-    "wp-api"
-  ],
+  "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "script": "embed-lottie-player-dotlottie",
   "style": "file:./view.css",

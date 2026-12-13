@@ -1,5 +1,4 @@
 import { __, sprintf } from '@wordpress/i18n';
-import { withSelect } from '@wordpress/data';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
 import { TabPanel, PanelBody, TextControl, __experimentalNumberControl as NumberControl, ToggleControl, RangeControl, SelectControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { produce } from 'immer';
@@ -136,8 +135,4 @@ const Settings = ({ attributes, setAttributes }) => {
 		</BlockControls>
 	</>;
 };
-export default withSelect((select) => {
-	return {
-		currentPostId: select('core/editor').getCurrentPostId()
-	};
-})(Settings);
+export default Settings;

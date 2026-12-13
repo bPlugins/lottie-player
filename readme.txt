@@ -217,8 +217,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Security:** The player now uses the lottie-web build without expressions, so a Lottie file can no longer run script on the page.
 * **Security:** A usage-tracking opt-in link that did not start on this site's opt-in screen now asks the administrator to confirm, and saves nothing until they do.
 * **Fix:** Deleting the plugin no longer ends in an error when Embed Lottie Player Pro was active while the plugin was deactivated.
+* **Fix:** Autoplay off, Loop off, the loop count, Play on hover and Reduce motion now always apply. A player that started after the page had loaded, for example with Lazy Load, could ignore them.
+* **Fix:** The block settings no longer fail to open in editors that have no post, such as the widget editors.
+* **Fix:** The animation now also plays in the Customizer's widgets panel.
+* **Fix:** The block settings have their styles back: tabs, spacing, labels and button groups.
+* **Fix:** The Our Plugins tab of the dashboard no longer fails on WordPress 6.5 to 6.8.
 * **Update:** dotLottie player 2.7.12 (was 1.4.0) and lottie-interactivity 1.6.2. The player loads only on pages that show it, also with classic themes, and its debug mode is off.
-* **Update:** Freemius Lite SDK 2.3.1. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin's menu.
+* **Update:** Freemius Lite SDK 2.3.2. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin's menu.
 * **Improvement:** The block's sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.
 * **Improvement:** The block settings show only the free options. The Pro options, badges and upgrade notices are no longer in the editor.
 * **Improvement:** Blocks saved with Pro keep their interactivity and loop interval while only the free plugin is active.
@@ -334,7 +339,7 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 * **Plugin source code:** [https://github.com/bPlugins/lottie-player](https://github.com/bPlugins/lottie-player)
 * **Source of each release:** every release from 1.5.0 on has a [tag](https://github.com/bPlugins/lottie-player/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
-* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.1](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.1). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
 
@@ -353,8 +358,8 @@ This plugin can connect to the services below. Each one is contacted only after 
 = Usage tracking (Freemius Lite: wp.freemius.com and api.bplugins.com) =
 Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
 
-* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com, and from then on your web server tells api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through) when the plugin is activated or deactivated.
-* **Data sent:** With the opt-in: the administrator's first and last name and email address, the site's name, site address and admin address, the WordPress, PHP and plugin versions, an anonymous ID for the site, and whether they allowed marketing emails. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID.
+* **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through): once right after the opt-in, to load the Freemius account that was just created; each time the plugin is activated or deactivated; and when an administrator changes the tracking permissions or opts out from the plugin's row on the Plugins screen.
+* **Data sent:** With the opt-in: the administrator's first and last name and email address, the site's name, site address and admin address, the WordPress, PHP, plugin and SDK versions, an anonymous ID for the site, and whether they allowed marketing emails. Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choices, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
 * **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
 * **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
 * **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
@@ -396,7 +401,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** https://github.com/dotlottie/player-component
 * **License:** MIT – [https://github.com/dotlottie/player-component/blob/master/LICENSE](https://github.com/dotlottie/player-component/blob/master/LICENSE) (copy in `public/js/dotlottie-player/LICENSE`)
 * **Purpose:** The `<dotlottie-player>` web component that plays the animations in the editor and on the front end.
-* **Files:** `public/js/dotlottie-player/` holds the package's `dist/*.mjs` ES modules that the player uses with the light SVG renderer, renamed to `.js` (with their import paths) so every server sends them as JavaScript. Nothing else is changed. `public/js/dotlottie-player-loader.js` loads them only where a player is shown.
+* **Files:** `public/js/dotlottie-player/` holds the package's `dist/*.mjs` ES modules that the player uses with the light SVG renderer, renamed to `.js` (with their import paths) so every server sends them as JavaScript. The only other change: the `@font-face` rule for the Karla font is removed from `chunk-ODPU3M3Z.js`, because the package does not include that font file (the toolbar text falls back to the browser's sans-serif font). `public/js/dotlottie-player-loader.js` loads them only where a player is shown.
 * **Includes:** lottie-web 5.12.2, light SVG build without expressions (MIT), lit (BSD-3-Clause), @dotlottie/common (MIT), howler (MIT) and xstate (MIT).
 * **Why this version:** the package is deprecated in favour of @lottiefiles/dotlottie-wc. 2.7.12 is its last release and keeps the `<dotlottie-player>` element and `getLottie()`, which lottie-interactivity and saved blocks rely on.
 

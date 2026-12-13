@@ -218,7 +218,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Security:** A usage-tracking opt-in link that did not start on this site's opt-in screen now asks the administrator to confirm, and saves nothing until they do.
 * **Fix:** Deleting the plugin no longer ends in an error when Embed Lottie Player Pro was active while the plugin was deactivated.
 * **Update:** dotLottie player 2.7.12 (was 1.4.0) and lottie-interactivity 1.6.2. The player loads only on pages that show it, also with classic themes, and its debug mode is off.
-* **Update:** Freemius Lite SDK 2.3.1. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin's menu.
+* **Update:** Freemius Lite SDK 2.3.2. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin's menu.
 * **Improvement:** The block's sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.
 * **Improvement:** The block settings show only the free options. The Pro options, badges and upgrade notices are no longer in the editor.
 * **Improvement:** Blocks saved with Pro keep their interactivity and loop interval while only the free plugin is active.
@@ -334,7 +334,7 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 * **Plugin source code:** [https://github.com/bPlugins/lottie-player](https://github.com/bPlugins/lottie-player)
 * **Source of each release:** every release from 1.5.0 on has a [tag](https://github.com/bPlugins/lottie-player/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
-* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.1](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.1). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
 

@@ -89,6 +89,8 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Security:</strong> The player now uses the lottie-web build without expressions, so a Lottie file can no longer run script on the page.',
 				'<strong>Security:</strong> A usage-tracking opt-in link that did not start on this site\'s opt-in screen now asks the administrator to confirm, and saves nothing until they do.',
 				'<strong>Fix:</strong> Deleting the plugin no longer ends in an error when Embed Lottie Player Pro was active while the plugin was deactivated.',
+				'<strong>Fix:</strong> Autoplay off, Loop off, the loop count, Play on hover and Reduce motion now always apply. A player that started after the page had loaded, for example with Lazy Load, could ignore them.',
+				'<strong>Fix:</strong> The block settings no longer fail to open in editors that have no post, such as the widget editors.',
 				'<strong>Update:</strong> dotLottie player 2.7.12 (was 1.4.0) and lottie-interactivity 1.6.2. The player loads only on pages that show it, also with classic themes, and its debug mode is off.',
 				'<strong>Update:</strong> Freemius Lite SDK 2.3.2. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin\'s menu.',
 				'<strong>Improvement:</strong> The block\'s sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.',

@@ -212,28 +212,15 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.5.0 - 12 Dec 2026 =
-* **Security:** Block width, control height and colour values are now checked more strictly before they are used in the player's styles, so they can no longer add other CSS to the page.
-* **Security:** The player now uses the lottie-web build without expressions, so a Lottie file can no longer run script on the page.
-* **Security:** A usage-tracking opt-in link that did not start on this site's opt-in screen now asks the administrator to confirm, and saves nothing until they do.
-* **Fix:** Deleting the plugin no longer ends in an error when Embed Lottie Player Pro was active while the plugin was deactivated.
-* **Fix:** Autoplay off, Loop off, the loop count, Play on hover and Reduce motion now always apply. A player that started after the page had loaded, for example with Lazy Load, could ignore them.
-* **Fix:** The block settings no longer fail to open in editors that have no post, such as the widget editors.
-* **Fix:** The animation now also plays in the Customizer's widgets panel.
-* **Fix:** The block settings have their styles back: tabs, spacing, labels and button groups.
-* **Fix:** The Our Plugins tab of the dashboard no longer fails on WordPress 6.5 to 6.8.
-* **Update:** dotLottie player 2.7.12 (was 1.4.0) and lottie-interactivity 1.6.2. The player loads only on pages that show it, also with classic themes, and its debug mode is off.
-* **Update:** Freemius Lite SDK 2.3.2. It never deactivates plugins. The opt-in screen opens only once, after the plugin is activated on its own (not after a bulk activation), and uses only images bundled with the plugin. Its scripts load only on the screens that use them, and its page no longer depends on another plugin's menu.
-* **Improvement:** The block's sample animation is now bundled with the plugin, so a new block loads nothing from another site. Blocks that still use the sample show the new one.
-* **Improvement:** The block settings show only the free options. The Pro options, badges and upgrade notices are no longer in the editor.
-* **Improvement:** Blocks saved with Pro keep their interactivity and loop interval while only the free plugin is active.
-* **Improvement:** The dashboard loads nothing from other sites: the pricing details and images are bundled, and the demos, tutorial video and checkout open in a new tab.
-* **Improvement:** The dashboard no longer hides other plugins' admin notices, and Our Plugins links to the plugin installer instead of installing plugins itself.
-* **Improvement:** Smaller editor and front-end scripts: unused code and icon files are no longer included.
-* **Improvement:** The player scripts now have prefixed names and their real version numbers.
-* **Removed:** The empty English (en_US) language files.
-* **Removed:** The Black Friday 2026 deal page and banner. The sale has ended.
-* **Readme:** New External services section, build steps naming the exact source of each release, and tested up to WordPress 7.2.
+= 1.5.0 - 15 Dec 2026 =
+* **Security:** Stricter checks on player style values and Lottie files.
+* **Fix:** Autoplay, Loop, Play on hover and Reduce motion now always apply.
+* **Fix:** Block settings styles, the widget editors, the Customizer and the Our Plugins tab.
+* **Update:** dotLottie player 2.7.12 and Freemius Lite SDK 2.3.2.
+* **Improvement:** The sample animation, dashboard images and pricing details are bundled, so nothing loads from other sites.
+* **Improvement:** The editor shows only the free options, and the scripts are smaller.
+* **Removed:** The Black Friday 2026 deal page and banner.
+* **Readme:** New External services section, and tested up to WordPress 7.2.
 
 = 1.4.1 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard and plugin page links updated.

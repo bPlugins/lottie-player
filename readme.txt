@@ -215,6 +215,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 = 1.5.0 - 15 Dec 2026 =
 * **Security:** Stricter checks on player style values and Lottie files.
 * **Fix:** Autoplay, Loop, Play on hover and Reduce motion now always apply.
+* **Fix:** The controls' icon, hover, active and track colors now apply.
 * **Fix:** Block settings styles, the widget editors, the Customizer and the Our Plugins tab.
 * **Update:** dotLottie player 2.7.12 and Freemius Lite SDK 2.3.2.
 * **Improvement:** The sample animation, dashboard images and pricing details are bundled, so nothing loads from other sites.
@@ -388,7 +389,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** https://github.com/dotlottie/player-component
 * **License:** MIT – [https://github.com/dotlottie/player-component/blob/master/LICENSE](https://github.com/dotlottie/player-component/blob/master/LICENSE) (copy in `public/js/dotlottie-player/LICENSE`)
 * **Purpose:** The `<dotlottie-player>` web component that plays the animations in the editor and on the front end.
-* **Files:** `public/js/dotlottie-player/` holds the package's `dist/*.mjs` ES modules that the player uses with the light SVG renderer, renamed to `.js` (with their import paths) so every server sends them as JavaScript. The only other change: the `@font-face` rule for the Karla font is removed from `chunk-ODPU3M3Z.js`, because the package does not include that font file (the toolbar text falls back to the browser's sans-serif font). `public/js/dotlottie-player-loader.js` loads them only where a player is shown.
+* **Files:** `public/js/dotlottie-player/` holds the package's `dist/*.mjs` ES modules that the player uses with the light SVG renderer, renamed to `.js` (with their import paths) so every server sends them as JavaScript. Two changes in the toolbar styles in `chunk-ODPU3M3Z.js`: the `@font-face` rule for the Karla font is removed, because the package does not include that font file (the toolbar text falls back to the browser's sans-serif font); and the icons and the seek bar use the player's own color variables, because the package hard-codes the play/pause icon color and the played part of the seek bar, so the block's control colors could not apply. `public/js/dotlottie-player-loader.js` loads them only where a player is shown.
 * **Includes:** lottie-web 5.12.2, light SVG build without expressions (MIT), lit (BSD-3-Clause), @dotlottie/common (MIT), howler (MIT) and xstate (MIT).
 * **Why this version:** the package is deprecated in favour of @lottiefiles/dotlottie-wc. 2.7.12 is its last release and keeps the `<dotlottie-player>` element and `getLottie()`, which lottie-interactivity and saved blocks rely on.
 

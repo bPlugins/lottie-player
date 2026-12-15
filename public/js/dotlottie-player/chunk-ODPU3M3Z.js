@@ -74,7 +74,7 @@ var N=window,R=N.ShadowRoot&&(N.ShadyCSS===void 0||N.ShadyCSS.nativeShadow)&&"ad
   }
 
   .toolbar button {
-    color: #20272c;
+    color: var(--lottie-player-toolbar-icon-color);
     cursor: pointer;
     fill: var(--lottie-player-toolbar-icon-color);
     display: flex;
@@ -89,9 +89,12 @@ var N=window,R=N.ShadowRoot&&(N.ShadyCSS===void 0||N.ShadyCSS.nativeShadow)&&"ad
   }
 
   .toolbar button:hover {
-    background-color: var(--lottie-player-toolbar-icon-hover-color);
-    border-style: solid;
-    border-radius: 2px;
+    color: var(--lottie-player-toolbar-icon-hover-color) !important;
+    fill: var(--lottie-player-toolbar-icon-hover-color);
+  }
+
+  .toolbar button svg path {
+    fill: currentColor;
   }
 
   .toolbar button.active {
@@ -329,7 +332,7 @@ var N=window,R=N.ShadowRoot&&(N.ShadyCSS===void 0||N.ShadyCSS.nativeShadow)&&"ad
     cursor: pointer;
     background-image: linear-gradient(
       to right,
-      rgb(0, 221, 179) calc(var(--seeker) * 1%),
+      var(--lottie-player-seeker-track-color) calc(var(--seeker) * 1%),
       rgb(217, 224, 230) calc(var(--seeker) * 1%)
     );
   }
@@ -337,7 +340,7 @@ var N=window,R=N.ShadowRoot&&(N.ShadyCSS===void 0||N.ShadyCSS.nativeShadow)&&"ad
     background-image: linear-gradient(
       to right,
       rgb(217, 224, 230) calc(var(--seeker) * 1%),
-      rgb(0, 221, 179) calc(var(--seeker) * 1%)
+      var(--lottie-player-seeker-track-color) calc(var(--seeker) * 1%)
     );
   }
   .seeker::-webkit-slider-runnable-track:focus-visible {

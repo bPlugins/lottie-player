@@ -87,6 +87,7 @@ export const welcomeInfo = (adminUrl) => ({
 			list: [
 				'<strong>Security:</strong> Stricter checks on player style values and Lottie files.',
 				'<strong>Fix:</strong> Autoplay, Loop, Play on hover and Reduce motion now always apply.',
+				'<strong>Fix:</strong> The controls\' icon, hover, active and track colors now apply.',
 				'<strong>Fix:</strong> Block settings styles, the widget editors, the Customizer and the Our Plugins tab.',
 				'<strong>Update:</strong> dotLottie player 2.7.12 and Freemius Lite SDK 2.3.2.',
 				'<strong>Improvement:</strong> The sample animation, dashboard images and pricing details are bundled, so nothing loads from other sites.',

@@ -212,7 +212,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.5.0 - 15 Dec 2026 =
+= 1.5.0 - 17 Dec 2026 =
 * **Security:** Stricter checks on player style values and Lottie files.
 * **Fix:** Autoplay, Loop, Play on hover and Reduce motion now always apply.
 * **Fix:** The controls' icon, hover, active and track colors now apply.

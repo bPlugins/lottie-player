@@ -97,6 +97,14 @@ var N=window,R=N.ShadowRoot&&(N.ShadyCSS===void 0||N.ShadyCSS.nativeShadow)&&"ad
     fill: currentColor;
   }
 
+  .toolbar #lottie-play-button.active {
+    color: var(--lottie-player-toolbar-icon-color) !important;
+  }
+
+  .toolbar #lottie-play-button:hover {
+    color: var(--lottie-player-toolbar-icon-hover-color) !important;
+  }
+
   .toolbar button.active {
     fill: var(--lottie-player-toolbar-icon-active-color);
   }

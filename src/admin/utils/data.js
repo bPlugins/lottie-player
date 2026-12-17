@@ -82,7 +82,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.5.0 - 15 Dec 2026',
+			version: '1.5.0 - 17 Dec 2026',
 			type: 'update',
 			list: [
 				'<strong>Security:</strong> Stricter checks on player style values and Lottie files.',

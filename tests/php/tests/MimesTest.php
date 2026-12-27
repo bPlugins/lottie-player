@@ -164,6 +164,9 @@ class MimesTest extends WP_UnitTestCase {
 			'other manifest'    => [ 'manifest.json' => '{"name":"extension"}' ],
 			'no animations'     => [ 'manifest.json' => '{"animations":[]}' ],
 			'missing animation' => [ 'manifest.json' => '{"animations":[{"id":"one"}]}' ],
+			'first is missing'  => [ 'manifest.json' => '{"animations":[{"id":"one"},{"id":"two"}]}', 'animations/two.json' => $this->lottieJSON() ],
+			'active is missing' => [ 'manifest.json' => '{"activeAnimationId":"one","animations":[{"id":"two"},{"id":"one"}]}', 'animations/two.json' => $this->lottieJSON() ],
+			'active not listed' => [ 'manifest.json' => '{"activeAnimationId":"x","animations":[{"id":"one"}]}', 'animations/x.json' => $this->lottieJSON() ],
 			'junk animation'    => [ 'manifest.json' => '{"animations":[{"id":"one"}]}', 'animations/one.json' => 'junk', 'evil.php' => '<?php echo 1;' ],
 			'broken manifest'   => [ 'manifest.json' => 'not json' ],
 		];
@@ -271,6 +274,24 @@ class MimesTest extends WP_UnitTestCase {
 		$this->assertSame( $core, apply_filters( 'wp_check_filetype_and_ext', $core, $file, 'data.json', $own, 'application/json' ) );
 		$this->assertFalse( wp_check_filetype_and_ext( $html, 'evil.json', $own )['ext'] );
 		$this->assertFalse( wp_check_filetype_and_ext( $file, 'data.json', get_allowed_mime_types() )['ext'] );
+	}
+
+	public function test_the_active_animation_of_an_archive_is_checked() {
+		$archive = $this->zip(
+			[
+				'manifest.json'       => '{"activeAnimationId":"two","animations":[{"id":"one"},{"id":"two"}]}',
+				'animations/two.json' => $this->lottieJSON(),
+			]
+		);
+
+		$this->assertTrue( Mimes::isLottieFile( $this->tempFile( $archive ), 'lottie' ) );
+	}
+
+	public function test_lottie_json_with_a_byte_order_mark_is_accepted() {
+		$result = wp_check_filetype_and_ext( $this->tempFile( "\xEF\xBB\xBF" . $this->lottieJSON() ), 'anim.json' );
+
+		$this->assertSame( 'json', $result['ext'] );
+		$this->assertFalse( Mimes::isLottieFile( $this->tempFile( "\xEF\xBB\xBF<html>" ), 'json' ) );
 	}
 
 	public function test_missing_file_is_not_a_lottie() {

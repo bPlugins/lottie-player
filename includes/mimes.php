@@ -147,15 +147,16 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 		 * @return bool
 		 */
 		private static function isLottieJSON( $json ) {
-			$data = json_decode( $json, true );
+			// Some editors save a byte order mark first. Browsers skip it, json_decode() doesn't.
+			$data = json_decode( preg_replace( '/^\xEF\xBB\xBF/', '', $json ), true );
 
 			return is_array( $data ) && isset( $data['layers'], $data['op'] ) && is_array( $data['layers'] );
 		}
 
 		/**
-		 * Finds the dotLottie version of a .lottie file: a zip whose manifest.json lists an animation
-		 * that is also in the archive and really is a Lottie animation. dotLottie 1 keeps animations
-		 * in animations/, dotLottie 2 in a/.
+		 * Finds the dotLottie version of a .lottie file: a zip whose manifest.json lists animations. The
+		 * one the player starts with must be in the archive and really be a Lottie animation.
+		 * dotLottie 1 keeps animations in animations/, dotLottie 2 in a/.
 		 *
 		 * @param string $file Full path to the uploaded file.
 		 * @return int 1 or 2, or 0 when the file is not a dotLottie archive.
@@ -173,21 +174,22 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 				return 0;
 			}
 
+			$ids = [];
 			foreach ( $manifest['animations'] as $animation ) {
-				$id = is_array( $animation ) && isset( $animation['id'] ) && is_scalar( $animation['id'] ) ? (string) $animation['id'] : '';
+				$ids[] = is_array( $animation ) && isset( $animation['id'] ) && is_string( $animation['id'] ) ? $animation['id'] : '';
+			}
 
-				if ( '' === $id ) {
-					continue;
-				}
+			// The player starts with the active animation, or else the first one. Only one file is ever read.
+			$active = isset( $manifest['activeAnimationId'] ) && is_string( $manifest['activeAnimationId'] ) ? $manifest['activeAnimationId'] : $ids[0];
+			$name = "animations/$active.json";
 
-				foreach ( [
-					1 => "animations/$id.json",
-					2 => "a/$id.json",
-				] as $version => $name ) {
-					// The first listed animation in the archive decides, so only one is ever read.
-					if ( in_array( $name, $names, true ) ) {
-						return self::isLottieJSON( self::readArchive( $file, $name, 20 * MB_IN_BYTES )[1] ) ? $version : 0;
-					}
+			if ( in_array( $active, $ids, true ) && in_array( $name, $names, true ) ) {
+				return self::isLottieJSON( self::readArchive( $file, $name, 20 * MB_IN_BYTES )[1] ) ? 1 : 0;
+			}
+
+			foreach ( $ids as $id ) {
+				if ( in_array( "a/$id.json", $names, true ) ) {
+					return self::isLottieJSON( self::readArchive( $file, "a/$id.json", 20 * MB_IN_BYTES )[1] ) ? 2 : 0;
 				}
 			}
 

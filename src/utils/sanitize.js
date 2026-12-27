@@ -61,7 +61,8 @@ export const sanitizeCSSValue = value => {
 		.replace(/[{}<>;\\]/g, '')
 		.trim();
 
-	return /(?:url|image|image-set|cross-fade|element|expression|paint)\s*\(|@import|javascript:/i.test(clean) ? '' : clean;
+	// Removing characters can join a new comment opener, which would switch off the styles after it
+	return /\/\*|(?:url|src|image|image-set|cross-fade|element|expression|paint)\s*\(|@import|javascript:/i.test(clean) ? '' : clean;
 }
 
 // bpl-tools utils/common.js isExist: 0, blank strings and empty arrays or objects count as no value

@@ -15,7 +15,7 @@ export const dashboardInfo = (info) => {
 	return {
 		name: `Lottie Player`,
 		displayName: `Lottie Player - ${__('Add Interactive Lottie Animations with Block Support', 'embed-lottie-player')}`,
-		description: __('Embed any LottieFiles animations, .json or .dotlottie files to your WordPress Posts, Pages, Widgets, and more. This plugin is packed with many useful features. You can show your Lottie files exactly the way you want.', 'embed-lottie-player'),
+		description: __('Embed any LottieFiles animations, .json or .lottie files to your WordPress Posts, Pages, Widgets, and more. This plugin is packed with many useful features. You can show your Lottie files exactly the way you want.', 'embed-lottie-player'),
 		slug,
 		version,
 		adminUrl,
@@ -82,7 +82,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '1.5.1 - 27 Dec 2026',
+			version: '1.5.1 - 28 Dec 2026',
 			type: 'update',
 			list: [
 				'<strong>Update:</strong> Freemius Lite SDK 2.3.5: opting out takes effect at once, and deleting the plugin removes its opt-in data.',
@@ -90,8 +90,10 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> Browsers load the current player files after an update, so the control colors apply.',
 				'<strong>Security:</strong> The opt-in stores only checked account details.',
 				'<strong>Security:</strong> Upload forms that don\'t allow Lottie files, such as images-only forms, refuse them again, and a .lottie file must contain an animation the player can play. A dotLottie 2 file gets a message.',
-				'<strong>Security:</strong> The player\'s background color can hold only one safe CSS value.',
+				'<strong>Security:</strong> The player\'s background color and HTML id can no longer add CSS to the page.',
 				'<strong>Fix:</strong> Other plugins\' .json uploads are no longer refused.',
+				'<strong>Fix:</strong> The SDK notice about confirming your email has a close button.',
+				'<strong>Fix:</strong> Hand-typed block HTML with broken data no longer stops the other players on the page.',
 				'<strong>Update:</strong> Admin dashboard components.'
 			]
 		},

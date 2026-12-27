@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, lottie, animations, motion, Gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -212,6 +212,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
+= 1.5.1 - 27 Dec 2026 =
+* **Update:** Freemius Lite SDK 2.3.5: opting out takes effect at once, and deleting the plugin removes its opt-in data.
+* **Fix:** The block no longer changes the font of other plugins' and themes' Dashicons.
+* **Fix:** Browsers load the current player files after an update, so the control colors apply.
+* **Security:** The opt-in stores only checked account details.
+* **Update:** Admin dashboard components.
+
 = 1.5.0 - 17 Dec 2026 =
 * **Security:** Stricter checks on player style values and Lottie files.
 * **Fix:** Autoplay, Loop, Play on hover and Reduce motion now always apply.
@@ -248,7 +255,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 = 1.2.4 - 05 Mar 2026 =
 * **Fix:** SDK version mismatch.
 * **Update:** Improved internationalization (i18n) by adding proper text domains.
-* **Fix:** Caption position issues
+* **Fix:** Caption position issues (Pro)
 
 = 1.2.3 - 23 Feb 2026 =
 * **Update:** Admin Dashboard - Improved UI with better navigation and clearer feature organization.
@@ -265,7 +272,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.1.7 - 4 Nov 2024 =
 * Fix Height Issue.
-* Fix ShortCode Issue.
+* Fix ShortCode Issue (Pro).
 * Update SDK
 
 = 1.1.6 - 21 May 2024 =
@@ -322,18 +329,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `package-lock.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/lottie-player](https://github.com/bPlugins/lottie-player)
 * **Source of each release:** every release from 1.5.0 on has a [tag](https://github.com/bPlugins/lottie-player/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
-* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.5](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 
 To build it yourself, with Node.js 20.19 or later:
 
 1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `embed-lottie-player` and `bpl-tools` folders side by side in the same parent folder.
-2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
-3. In `embed-lottie-player`, run `npm install`, then `npm run build`.
+2. In `bpl-tools`, run `npm ci --legacy-peer-deps`.
+3. In `embed-lottie-player`, run `npm ci`, then `npm run build`.
 4. The compiled files are written to `build`.
 
 You can also report bugs and contribute on GitHub.
@@ -347,7 +354,9 @@ This plugin can connect to the services below. Each one is contacted only after 
 Optional and off by default. After activation an administrator sees an opt-in screen; nothing about your site is sent if they click **Skip**. They can opt out later from the plugin's row on the Plugins screen.
 
 * **When:** Only after an administrator clicks **Allow & Continue** on the opt-in screen. Their browser then sends the opt-in to wp.freemius.com. From then on your web server contacts api.bplugins.com (which passes it on to Freemius, the service bPlugins sells the Pro plugin through): once right after the opt-in, to load the Freemius account that was just created; each time the plugin is activated or deactivated; and when an administrator changes the tracking permissions or opts out from the plugin's row on the Plugins screen.
-* **Data sent:** With the opt-in: the administrator's first and last name and email address, the site's name, site address and admin address, the WordPress, PHP, plugin and SDK versions, an anonymous ID for the site, and whether they allowed marketing emails. Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choices, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
+* **Data sent:** With the opt-in: the administrator's first and last name and email address; the site's name, address and language, and an anonymous ID for the site; the WordPress, PHP, plugin and SDK versions; the plugin's Freemius ID, slug and public key; the address in the site's admin that Freemius sends the administrator back to; whether the plugin is the premium version and is active, and whether the site runs on localhost; and two permission choices: diagnostic info on, and the list of your plugins and themes off (the plugin never sends that list). Right after the opt-in: the Freemius user ID and its access keys; the account details that come back are stored in the site's database. With each activation: the site address, name and language, the WordPress, PHP, plugin and SDK versions, and the anonymous ID. With each deactivation: the anonymous ID, the site address and the SDK version. With a permissions change or opt-out: the new choice, the site address and the SDK version. Each activation, deactivation, permissions change and opt-out also carries the site's Freemius install ID and its access keys, which identify the site to the service.
+* **Opting out:** takes effect on your site at once, even if api.bplugins.com cannot be reached. Once diagnostic info is off, activation and deactivation are no longer reported.
+* **Deleting the plugin:** removes the opt-in data the plugin stored on your site, and sends nothing.
 * **Opt-in screen:** it uses only images bundled with the plugin, so opening it contacts no other site.
 * **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
 * **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
@@ -389,7 +398,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** https://github.com/dotlottie/player-component
 * **License:** MIT – [https://github.com/dotlottie/player-component/blob/master/LICENSE](https://github.com/dotlottie/player-component/blob/master/LICENSE) (copy in `public/js/dotlottie-player/LICENSE`)
 * **Purpose:** The `<dotlottie-player>` web component that plays the animations in the editor and on the front end.
-* **Files:** `public/js/dotlottie-player/` holds the package's `dist/*.mjs` ES modules that the player uses with the light SVG renderer, renamed to `.js` (with their import paths) so every server sends them as JavaScript. Two changes in the toolbar styles in `chunk-ODPU3M3Z.js`: the `@font-face` rule for the Karla font is removed, because the package does not include that font file (the toolbar text falls back to the browser's sans-serif font); and the icons and the seek bar use the player's own color variables, because the package hard-codes the play/pause icon color and the played part of the seek bar, so the block's control colors could not apply. `public/js/dotlottie-player-loader.js` loads them only where a player is shown.
+* **Files:** `public/js/dotlottie-player/` holds the package's `dist/*.mjs` ES modules that the player uses with the light SVG renderer, renamed to `.js` (with their import paths) so every server sends them as JavaScript. Two changes in the toolbar styles in `chunk-ODPU3M3Z-lpb1.js` (the package's `chunk-ODPU3M3Z`): the `@font-face` rule for the Karla font is removed, because the package does not include that font file (the toolbar text falls back to the browser's sans-serif font); and the icons and the seek bar use the player's own color variables, because the package hard-codes the play/pause icon color and the played part of the seek bar, so the block's control colors could not apply. `public/js/dotlottie-player-loader.js` loads them only where a player is shown.
 * **Includes:** lottie-web 5.12.2, light SVG build without expressions (MIT), lit (BSD-3-Clause), @dotlottie/common (MIT), howler (MIT) and xstate (MIT).
 * **Why this version:** the package is deprecated in favour of @lottiefiles/dotlottie-wc. 2.7.12 is its last release and keeps the `<dotlottie-player>` element and `getLottie()`, which lottie-interactivity and saved blocks rely on.
 
@@ -405,7 +414,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Shows the optional usage-tracking opt-in. Nothing about your site is sent before an administrator opts in; see **Usage tracking** under External services.
 
-= react-router 7.18.7 =
+= react-router 7.18.8 =
 * **Source:** https://www.npmjs.com/package/react-router
 * **License:** MIT – [https://github.com/remix-run/react-router/blob/main/LICENSE.md](https://github.com/remix-run/react-router/blob/main/LICENSE.md)
 * **Purpose:** Page navigation inside the admin dashboard, compiled into `build/admin/dashboard.js`.

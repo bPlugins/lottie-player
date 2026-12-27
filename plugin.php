@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Embed Lottie Player
  * Description: Embed Lottie player for display lottie files.
- * Version: 1.5.0
+ * Version: 1.5.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/lottie-player/
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // When Embed Lottie Player Pro is active it provides the block, so this copy stays idle. It deactivates nothing.
 if ( ! function_exists( 'lpb_fs' ) ) {
-	define( 'LPB_VERSION', '1.5.0' );
+	define( 'LPB_VERSION', '1.5.1' );
 	define( 'LPB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'LPB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -170,8 +170,10 @@ if ( ! function_exists( 'lpb_fs' ) ) {
 			 * @return void
 			 */
 			public function enqueueBlockAssets() {
-				// Loads @dotlottie/player-component 2.7.12 (public/js/dotlottie-player/) only where a player is shown
-				wp_register_script( 'embed-lottie-player-dotlottie', LPB_DIR_URL . 'public/js/dotlottie-player-loader.js', [], '2.7.12', true );
+				// Loads @dotlottie/player-component 2.7.12 (public/js/dotlottie-player/) only where a player is shown.
+				// The plugin version is part of the URL, so an update never runs a cached copy. The player imports its chunk files
+				// without a version: after editing one, rename it (chunk-ODPU3M3Z-lpb1.js holds our toolbar style changes).
+				wp_register_script( 'embed-lottie-player-dotlottie', LPB_DIR_URL . 'public/js/dotlottie-player-loader.js', [], '2.7.12-' . LPB_VERSION, true );
 				// @lottiefiles/lottie-interactivity 1.6.2
 				wp_register_script( 'embed-lottie-player-interactivity', LPB_DIR_URL . 'public/js/lottie-interactivity.min.js', [ 'embed-lottie-player-dotlottie' ], '1.6.2', true );
 			}

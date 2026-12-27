@@ -9,7 +9,7 @@ use LPB\Mimes;
 
 /**
  * .json and .lottie are allowed in the media library, but only when the file really is a
- * Lottie animation: a JSON animation, or a .lottie zip archive.
+ * Lottie animation: a JSON animation, or a dotLottie archive.
  */
 class MimesTest extends WP_UnitTestCase {
 
@@ -67,6 +67,39 @@ class MimesTest extends WP_UnitTestCase {
 		);
 	}
 
+	/**
+	 * The content of a zip archive.
+	 *
+	 * @param array $files File contents keyed by name.
+	 * @return string
+	 */
+	private function zip( $files ) {
+		$file = $this->tempFile( '' );
+		$zip  = new ZipArchive();
+		$zip->open( $file, ZipArchive::CREATE | ZipArchive::OVERWRITE );
+		foreach ( $files as $name => $content ) {
+			$zip->addFromString( $name, $content );
+		}
+		$zip->close();
+
+		return file_get_contents( $file );
+	}
+
+	/**
+	 * A minimal valid .lottie archive.
+	 *
+	 * @param string $folder Animations folder: animations (dotLottie 1) or a (dotLottie 2).
+	 * @return string
+	 */
+	private function dotLottie( $folder = 'animations' ) {
+		return $this->zip(
+			[
+				'manifest.json'      => '{"animations":[{"id":"one"}]}',
+				"$folder/one.json" => $this->lottieJSON(),
+			]
+		);
+	}
+
 	public function test_json_and_lottie_uploads_are_allowed() {
 		$mimes = get_allowed_mime_types();
 
@@ -82,10 +115,33 @@ class MimesTest extends WP_UnitTestCase {
 	}
 
 	public function test_dotlottie_zip_is_accepted() {
-		$result = wp_check_filetype_and_ext( $this->tempFile( "PK\x03\x04" . str_repeat( "\0", 26 ) ), 'anim.lottie' );
+		$result = wp_check_filetype_and_ext( $this->tempFile( $this->dotLottie() ), 'anim.lottie' );
 
 		$this->assertSame( 'lottie', $result['ext'] );
 		$this->assertSame( 'application/json', $result['type'] );
+	}
+
+	public function test_dotlottie_2_archive_is_accepted() {
+		$result = wp_check_filetype_and_ext( $this->tempFile( $this->dotLottie( 'a' ) ), 'anim.lottie' );
+
+		$this->assertSame( 'lottie', $result['ext'] );
+	}
+
+	public function test_other_zip_archives_named_lottie_are_refused() {
+		$archives = [
+			'no manifest'       => [ 'evil.php' => '<?php echo 1;' ],
+			'other manifest'    => [ 'manifest.json' => '{"name":"extension"}' ],
+			'no animations'     => [ 'manifest.json' => '{"animations":[]}' ],
+			'missing animation' => [ 'manifest.json' => '{"animations":[{"id":"one"}]}' ],
+			'broken manifest'   => [ 'manifest.json' => 'not json' ],
+		];
+
+		foreach ( $archives as $label => $files ) {
+			$result = wp_check_filetype_and_ext( $this->tempFile( $this->zip( $files ) ), 'fake.lottie' );
+
+			$this->assertFalse( $result['ext'], $label );
+			$this->assertFalse( $result['type'], $label );
+		}
 	}
 
 	/**
@@ -113,6 +169,7 @@ class MimesTest extends WP_UnitTestCase {
 			'JSON list'             => [ '[1,2,3]', 'list.json' ],
 			'layers not a list'     => [ '{"layers":"x","op":60}', 'odd.json' ],
 			'php named .lottie'     => [ '<?php echo 1;', 'fake.lottie' ],
+			'zip signature only'    => [ "PK\x03\x04" . str_repeat( "\0", 26 ), 'fake.lottie' ],
 			'empty .lottie'         => [ '', 'empty.lottie' ],
 			'upper case extension'  => [ '<svg onload=alert(1)>', 'EVIL.JSON' ],
 		];
@@ -126,6 +183,23 @@ class MimesTest extends WP_UnitTestCase {
 		];
 
 		$this->assertSame( $data, ( new Mimes() )->checkFileTypeAndExt( $data, $this->tempFile( 'hello' ), 'note.txt', null ) );
+	}
+
+	public function test_an_upload_limited_to_other_types_refuses_lottie_files() {
+		$images = [ 'jpg|jpeg|jpe' => 'image/jpeg' ];
+
+		foreach ( [ 'anim.json' => $this->lottieJSON(), 'anim.lottie' => $this->dotLottie() ] as $name => $content ) {
+			$result = wp_check_filetype_and_ext( $this->tempFile( $content ), $name, $images );
+
+			$this->assertFalse( $result['ext'], $name );
+			$this->assertFalse( $result['type'], $name );
+		}
+	}
+
+	public function test_an_upload_limited_to_json_accepts_a_lottie_json() {
+		$result = wp_check_filetype_and_ext( $this->tempFile( $this->lottieJSON() ), 'anim.json', [ 'json' => 'application/json' ] );
+
+		$this->assertSame( 'json', $result['ext'] );
 	}
 
 	public function test_missing_file_is_not_a_lottie() {

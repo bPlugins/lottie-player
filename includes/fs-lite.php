@@ -34,6 +34,12 @@ if ( ! function_exists( 'lpb_fs' ) ) {
 					],
 				]
 			);
+
+			// When another plugin has loaded the full Freemius SDK, Freemius Lite hands over to it, and
+			// the full SDK would deactivate this plugin when Lottie Player Pro is activated. Both stay active.
+			if ( method_exists( $lpb_fs, 'add_filter' ) ) {
+				$lpb_fs->add_filter( 'deactivate_on_activation', '__return_false' );
+			}
 		}
 
 		return $lpb_fs;

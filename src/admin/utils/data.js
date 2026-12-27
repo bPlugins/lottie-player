@@ -82,6 +82,17 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			version: '1.5.1 - 27 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Update:</strong> Freemius Lite SDK 2.3.5: opting out takes effect at once, and deleting the plugin removes its opt-in data.',
+				'<strong>Fix:</strong> The block no longer changes the font of other plugins\' and themes\' Dashicons.',
+				'<strong>Fix:</strong> Browsers load the current player files after an update, so the control colors apply.',
+				'<strong>Security:</strong> The opt-in stores only checked account details.',
+				'<strong>Update:</strong> Admin dashboard components.'
+			]
+		},
+		{
 			version: '1.5.0 - 17 Dec 2026',
 			type: 'update',
 			list: [
@@ -140,7 +151,7 @@ export const welcomeInfo = (adminUrl) => ({
 			list: [
 				'<strong>Fix:</strong> SDK version mismatch.',
 				'<strong>Update:</strong> Improved internationalization (i18n) by adding proper text domains.',
-				'<strong>Fix:</strong> Caption position issues'
+				'<strong>Fix:</strong> Caption position issues (Pro)'
 			]
 		},
 		{

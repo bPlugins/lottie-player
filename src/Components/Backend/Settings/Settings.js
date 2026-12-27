@@ -9,11 +9,11 @@ import { ColorControl } from '../../../../../bpl-tools/Components/ColorControl/C
 import BtnGroup from '../../../../../bpl-tools/Components/BtnGroup/BtnGroup';
 import HelpPanel from '../../../../../bpl-tools/Components/HelpPanel/HelpPanel';
 import { InlineMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
-import Notice from '../../../../../bpl-tools/Components/Notice';
 import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';
 
+import Notice from '../Notice/Notice';
 import { modes, directions, interactivities, generalStyleTabs } from '../../../utils/options';
 import { actionsOnInteractivityChange } from '../../../utils/functions';
 

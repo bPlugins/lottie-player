@@ -217,6 +217,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Fix:** The block no longer changes the font of other plugins' and themes' Dashicons.
 * **Fix:** Browsers load the current player files after an update, so the control colors apply.
 * **Security:** The opt-in stores only checked account details.
+* **Security:** Upload forms that don't allow Lottie files, such as images-only forms, refuse them again, and a .lottie file must contain an animation.
 * **Update:** Admin dashboard components.
 
 = 1.5.0 - 17 Dec 2026 =

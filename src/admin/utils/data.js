@@ -89,6 +89,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> The block no longer changes the font of other plugins\' and themes\' Dashicons.',
 				'<strong>Fix:</strong> Browsers load the current player files after an update, so the control colors apply.',
 				'<strong>Security:</strong> The opt-in stores only checked account details.',
+				'<strong>Security:</strong> Upload forms that don\'t allow Lottie files, such as images-only forms, refuse them again, and a .lottie file must contain an animation.',
 				'<strong>Update:</strong> Admin dashboard components.'
 			]
 		},

@@ -167,7 +167,7 @@ This plugin provides 1 block.
 
 = Can I upload the Lottie file? =
 
-Yes, you can upload both the .json and .lottie file formats from the media library to use with Lottie Player - for free.
+Yes, you can upload both the .json and .lottie file formats from the media library to use with Lottie Player - for free. A .lottie file must be in the dotLottie 1 format; if yours is dotLottie 2, export the animation as Lottie JSON instead.
 
 = Can I set the width and align the player? =
 
@@ -217,7 +217,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Fix:** The block no longer changes the font of other plugins' and themes' Dashicons.
 * **Fix:** Browsers load the current player files after an update, so the control colors apply.
 * **Security:** The opt-in stores only checked account details.
-* **Security:** Upload forms that don't allow Lottie files, such as images-only forms, refuse them again, and a .lottie file must contain an animation.
+* **Security:** Upload forms that don't allow Lottie files, such as images-only forms, refuse them again, and a .lottie file must contain an animation the player can play. A dotLottie 2 file gets a message.
+* **Security:** The player's background color can hold only one safe CSS value.
+* **Fix:** Other plugins' .json uploads are no longer refused.
 * **Update:** Admin dashboard components.
 
 = 1.5.0 - 17 Dec 2026 =

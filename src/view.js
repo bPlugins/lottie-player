@@ -7,10 +7,22 @@ import DotLottiePlayer from './Components/Common/DotLottiePlayer';
 import { prefix } from './utils/data';
 import { sanitizeURL } from './utils/sanitize';
 
-document.addEventListener('DOMContentLoaded', () => {
-	const playerEls = document.querySelectorAll('.wp-block-lpb-lottie-player');
-	playerEls.forEach(playerEl => {
+// The block's attributes, or null when the element has none or they can't be read (hand-typed HTML)
+const readAttributes = playerEl => {
+	try {
 		const attributes = JSON.parse(playerEl.dataset.attributes);
+
+		return attributes && 'object' === typeof attributes && !Array.isArray(attributes) ? attributes : null;
+	} catch {
+		return null;
+	}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+	const playerEls = document.querySelectorAll('.wp-block-lpb-lottie-player[data-attributes]');
+	playerEls.forEach(playerEl => {
+		const attributes = readAttributes(playerEl);
+		if (!attributes) return;
 
 		const renderPlayer = () => {
 			createRoot(playerEl).render(<>
@@ -59,14 +71,14 @@ const RenderLottiePlayer = ({ attributes, id }) => {
 		// Motion driven interactivity is disabled under reduced motion
 		if (prefersReducedMotion) return;
 
-		const hasActions = interactivityMode && Array.isArray(interactivityActions) && interactivityActions.length;
+		const hasActions = ['scroll', 'cursor'].includes(interactivityMode) && Array.isArray(interactivityActions) && interactivityActions.length;
 
 		if (player && interactivity && 'noInteractivity' !== interactivity && hasActions && window.LottieInteractivity) {
 			player.addEventListener('ready', () => {
 				try {
 					window.LottieInteractivity.create({
 						player: player.getLottie(),
-						container: `#${id}`,
+						container: `#${CSS.escape(id)}`,
 						mode: interactivityMode,
 						actions: interactivityActions
 					});

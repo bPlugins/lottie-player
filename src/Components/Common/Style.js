@@ -5,7 +5,8 @@ import { prefix } from '../../utils/data';
 const Style = ({ attributes, id }) => {
 	const { playerAlign, link, width, controlsHeight, controlsBG, controlsIconColor, controlsIconHoverColor, controlsIconActiveColor, controlsTrackColor, controlsThumbColor } = attributes;
 
-	const lottiePlayerSl = `#${id} .${prefix}`;
+	// Escaped: on the front end the id comes from the page's HTML, which an author can type
+	const lottiePlayerSl = `#${CSS.escape(id)} .${prefix}`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `

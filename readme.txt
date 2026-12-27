@@ -13,7 +13,7 @@ Lottie Player lets you embed any type of LottieFiles animations into WordPress G
 
 == Description ==
 
-You can embed any LottieFiles animations, .json or .dotlottie files to your WordPress Posts, Pages, Widgets, and more. This plugin is packed with many useful features. You can show your Lottie files exactly the way you want.
+You can embed any LottieFiles animations, .json or .lottie files to your WordPress Posts, Pages, Widgets, and more. This plugin is packed with many useful features. You can show your Lottie files exactly the way you want.
 
 https://youtube.com/watch?v=y9dLIYSr5G8
 
@@ -212,14 +212,16 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.5.1 - 27 Dec 2026 =
+= 1.5.1 - 28 Dec 2026 =
 * **Update:** Freemius Lite SDK 2.3.5: opting out takes effect at once, and deleting the plugin removes its opt-in data.
 * **Fix:** The block no longer changes the font of other plugins' and themes' Dashicons.
 * **Fix:** Browsers load the current player files after an update, so the control colors apply.
 * **Security:** The opt-in stores only checked account details.
 * **Security:** Upload forms that don't allow Lottie files, such as images-only forms, refuse them again, and a .lottie file must contain an animation the player can play. A dotLottie 2 file gets a message.
-* **Security:** The player's background color can hold only one safe CSS value.
+* **Security:** The player's background color and HTML id can no longer add CSS to the page.
 * **Fix:** Other plugins' .json uploads are no longer refused.
+* **Fix:** The SDK notice about confirming your email has a close button.
+* **Fix:** Hand-typed block HTML with broken data no longer stops the other players on the page.
 * **Update:** Admin dashboard components.
 
 = 1.5.0 - 17 Dec 2026 =

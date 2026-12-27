@@ -1,6 +1,7 @@
 import { useEffect, useRef, forwardRef } from 'react';
 
 import { toggleAttr, labelAnimation } from '../../utils/functions';
+import { sanitizeCSSValue } from '../../utils/sanitize';
 
 const setRef = (ref, value) => {
 	if ('function' === typeof ref) {
@@ -38,7 +39,8 @@ const DotLottiePlayer = ({ attributes }, ref) => {
 		toggleAttr(player, speed, 'speed', speed);
 		toggleAttr(player, true, 'direction', direction);
 		toggleAttr(player, true, 'intermission', intermission * 1000);
-		toggleAttr(player, background, 'background', background);
+		const playerBG = sanitizeCSSValue(background); // the player prints it in a style attribute as is
+		toggleAttr(player, playerBG, 'background', playerBG);
 		toggleAttr(player, description, 'description', description);
 		toggleAttr(player, description, 'aria-label', description);
 		toggleAttr(player, description, 'role', 'figure');

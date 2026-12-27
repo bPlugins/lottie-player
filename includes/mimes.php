@@ -10,7 +10,7 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 	 * Lets users who can upload files add Lottie animations (.json and .lottie) to the media library.
 	 *
 	 * The file content is checked before WordPress accepts it: a .json file must be a Lottie
-	 * animation and a .lottie file must be a dotLottie archive. Anything else is refused.
+	 * animation and a .lottie file must be a dotLottie 1 archive. Anything else is refused.
 	 */
 	class Mimes {
 		const MIME = 'application/json';
@@ -21,6 +21,29 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 		public function __construct() {
 			add_filter( 'upload_mimes', [ $this, 'uploadMimes' ] );
 			add_filter( 'wp_check_filetype_and_ext', [ $this, 'checkFileTypeAndExt' ], 10, 5 );
+			add_filter( 'wp_handle_upload_prefilter', [ $this, 'explainDotLottie2' ] );
+			add_filter( 'wp_handle_sideload_prefilter', [ $this, 'explainDotLottie2' ] );
+		}
+
+		/**
+		 * Says why a dotLottie 2 file is refused. Without this, WordPress only shows its general
+		 * "not allowed to upload this file type" message.
+		 *
+		 * @param array $file The uploaded file: name, tmp_name, error and so on.
+		 * @return array
+		 */
+		public function explainDotLottie2( $file ) {
+			if ( ! is_array( $file ) || ! empty( $file['error'] ) || empty( $file['name'] ) || empty( $file['tmp_name'] ) ) {
+				return $file;
+			}
+
+			$isLottie = 'lottie' === strtolower( pathinfo( (string) $file['name'], PATHINFO_EXTENSION ) );
+
+			if ( $isLottie && is_readable( $file['tmp_name'] ) && 2 === self::dotLottieVersion( $file['tmp_name'] ) ) {
+				$file['error'] = __( 'This .lottie file uses the dotLottie 2 format, which the Lottie Player can\'t play yet. Export the animation as Lottie JSON (.json) or dotLottie 1, then upload that file.', 'embed-lottie-player' );
+			}
+
+			return $file;
 		}
 
 		/**
@@ -30,9 +53,11 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 		 * @return array
 		 */
 		public function uploadMimes( $mimes ) {
-			$mimes['json'] = self::MIME;
-			$mimes['lottie'] = self::MIME;
-			return $mimes;
+			// + keeps the type another plugin already set for the same extension.
+			return $mimes + [
+				'json'   => self::MIME,
+				'lottie' => self::MIME,
+			];
 		}
 
 		/**
@@ -59,6 +84,11 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 
 			// Not a real Lottie animation, so refuse the upload.
 			if ( ! self::isLottieFile( $file, $ext ) ) {
+				// Another plugin or this form allows .json for its own files: WordPress's own check decides.
+				if ( 'json' === $ext && $this->isAllowedElsewhere( (string) $filename, $mimes ) ) {
+					return $data;
+				}
+
 				return [
 					'ext'             => false,
 					'type'            => false,
@@ -74,6 +104,24 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 		}
 
 		/**
+		 * Whether the file type is allowed by something other than this plugin: the upload form's own
+		 * list of types, or another upload_mimes filter.
+		 *
+		 * @param string     $filename The name of the file.
+		 * @param array|null $mimes    Allowed mime types passed by the upload, if any.
+		 * @return bool
+		 */
+		private function isAllowedElsewhere( $filename, $mimes ) {
+			if ( empty( $mimes ) || get_allowed_mime_types() === $mimes ) {
+				remove_filter( 'upload_mimes', [ $this, 'uploadMimes' ] );
+				$mimes = get_allowed_mime_types();
+				add_filter( 'upload_mimes', [ $this, 'uploadMimes' ] );
+			}
+
+			return (bool) wp_check_filetype( $filename, $mimes )['ext'];
+		}
+
+		/**
 		 * Checks that the file really is a Lottie animation.
 		 *
 		 * @param string $file Full path to the uploaded file.
@@ -86,62 +134,82 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 			}
 
 			if ( 'lottie' === $ext ) {
-				return self::isDotLottie( $file );
+				return 1 === self::dotLottieVersion( $file ); // the bundled player can't play dotLottie 2
 			}
 
-			// A Lottie JSON animation is an object with layers and a frame range.
-			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			return self::isLottieJSON( (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		}
+
+		/**
+		 * Checks that the text is a Lottie JSON animation: an object with layers and a frame range.
+		 *
+		 * @param string $json JSON text.
+		 * @return bool
+		 */
+		private static function isLottieJSON( $json ) {
+			$data = json_decode( $json, true );
 
 			return is_array( $data ) && isset( $data['layers'], $data['op'] ) && is_array( $data['layers'] );
 		}
 
 		/**
-		 * Checks that a .lottie file is a dotLottie archive: a zip whose manifest.json lists at least
-		 * one animation that is also in the archive. Any other zip is refused.
+		 * Finds the dotLottie version of a .lottie file: a zip whose manifest.json lists an animation
+		 * that is also in the archive and really is a Lottie animation. dotLottie 1 keeps animations
+		 * in animations/, dotLottie 2 in a/.
 		 *
 		 * @param string $file Full path to the uploaded file.
-		 * @return bool
+		 * @return int 1 or 2, or 0 when the file is not a dotLottie archive.
 		 */
-		private static function isDotLottie( $file ) {
+		private static function dotLottieVersion( $file ) {
 			// A zip archive starts with this signature.
 			if ( "PK\x03\x04" !== file_get_contents( $file, false, null, 0, 4 ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-				return false;
+				return 0;
 			}
 
-			list( $names, $manifest ) = self::readArchive( $file );
+			list( $names, $manifest ) = self::readArchive( $file, 'manifest.json', MB_IN_BYTES );
 			$manifest = json_decode( $manifest, true );
 
 			if ( ! is_array( $manifest ) || empty( $manifest['animations'] ) || ! is_array( $manifest['animations'] ) ) {
-				return false;
+				return 0;
 			}
 
 			foreach ( $manifest['animations'] as $animation ) {
 				$id = is_array( $animation ) && isset( $animation['id'] ) && is_scalar( $animation['id'] ) ? (string) $animation['id'] : '';
 
-				// dotLottie 1 keeps animations in animations/, dotLottie 2 in a/.
-				if ( '' !== $id && array_intersect( [ "animations/$id.json", "a/$id.json" ], $names ) ) {
-					return true;
+				if ( '' === $id ) {
+					continue;
+				}
+
+				foreach ( [
+					1 => "animations/$id.json",
+					2 => "a/$id.json",
+				] as $version => $name ) {
+					// The first listed animation in the archive decides, so only one is ever read.
+					if ( in_array( $name, $names, true ) ) {
+						return self::isLottieJSON( self::readArchive( $file, $name, 20 * MB_IN_BYTES )[1] ) ? $version : 0;
+					}
 				}
 			}
 
-			return false;
+			return 0;
 		}
 
 		/**
-		 * Reads the file names and the manifest.json of a zip archive. Nothing is extracted to disk.
+		 * Reads the file names of a zip archive and the content of one file in it. Nothing is extracted to disk.
 		 *
-		 * @param string $file Full path to the zip archive.
-		 * @return array The list of file names, and the manifest content ('' when missing or over 1 MB).
+		 * @param string $file    Full path to the zip archive.
+		 * @param string $entry   Name of the file to read.
+		 * @param int    $maxSize Largest content to read, in bytes.
+		 * @return array The list of file names, and the content ('' when missing or larger than $maxSize).
 		 */
-		private static function readArchive( $file ) {
+		private static function readArchive( $file, $entry, $maxSize ) {
 			$names = [];
-			$manifest = '';
-			$maxSize = 1048576;
+			$content = '';
 
 			if ( class_exists( 'ZipArchive', false ) ) {
 				$zip = new \ZipArchive();
 				if ( true !== $zip->open( $file ) ) {
-					return [ $names, $manifest ];
+					return [ $names, $content ];
 				}
 
 				$count = $zip->count();
@@ -149,31 +217,31 @@ if ( ! class_exists( 'LPB\Mimes' ) ) {
 					$names[] = (string) $zip->getNameIndex( $i );
 				}
 
-				$manifest = (string) $zip->getFromName( 'manifest.json', $maxSize + 1 );
+				$content = (string) $zip->getFromName( $entry, $maxSize + 1 );
 				$zip->close();
 
-				return [ $names, strlen( $manifest ) > $maxSize ? '' : $manifest ];
+				return [ $names, strlen( $content ) > $maxSize ? '' : $content ];
 			}
 
 			// No zip extension: use the library WordPress ships for this case. It needs zlib.
 			if ( ! function_exists( 'gzopen' ) ) {
-				return [ $names, $manifest ];
+				return [ $names, $content ];
 			}
 
 			require_once ABSPATH . 'wp-admin/includes/class-pclzip.php';
 			$zip = new \PclZip( $file );
-			$entries = $zip->listContent();
+			$list = $zip->listContent();
 
-			foreach ( is_array( $entries ) ? $entries : [] as $entry ) {
-				$names[] = $entry['filename'];
+			foreach ( is_array( $list ) ? $list : [] as $item ) {
+				$names[] = $item['filename'];
 
-				if ( 'manifest.json' === $entry['filename'] && $entry['size'] <= $maxSize ) {
-					$content = $zip->extract( PCLZIP_OPT_BY_NAME, 'manifest.json', PCLZIP_OPT_EXTRACT_AS_STRING );
-					$manifest = isset( $content[0]['content'] ) ? (string) $content[0]['content'] : '';
+				if ( $entry === $item['filename'] && $item['size'] <= $maxSize ) {
+					$read = $zip->extract( PCLZIP_OPT_BY_NAME, $entry, PCLZIP_OPT_EXTRACT_AS_STRING );
+					$content = isset( $read[0]['content'] ) ? (string) $read[0]['content'] : '';
 				}
 			}
 
-			return [ $names, $manifest ];
+			return [ $names, $content ];
 		}
 	}
 	new Mimes();

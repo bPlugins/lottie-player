@@ -121,10 +121,41 @@ class MimesTest extends WP_UnitTestCase {
 		$this->assertSame( 'application/json', $result['type'] );
 	}
 
-	public function test_dotlottie_2_archive_is_accepted() {
+	public function test_dotlottie_2_archive_is_refused() {
 		$result = wp_check_filetype_and_ext( $this->tempFile( $this->dotLottie( 'a' ) ), 'anim.lottie' );
 
-		$this->assertSame( 'lottie', $result['ext'] );
+		$this->assertFalse( $result['ext'] );
+		$this->assertFalse( $result['type'] );
+	}
+
+	/**
+	 * @dataProvider uploadHooks
+	 *
+	 * @param string $hook Filter WordPress runs before it handles the file.
+	 */
+	public function test_only_a_dotlottie_2_upload_gets_the_message( $hook ) {
+		$upload = function ( $content, $name, $error = 0 ) use ( $hook ) {
+			return apply_filters( $hook, [ 'name' => $name, 'tmp_name' => $this->tempFile( $content ), 'error' => $error ] )['error'];
+		};
+
+		$this->assertStringContainsString( 'dotLottie 2', $upload( $this->dotLottie( 'a' ), 'anim.lottie' ) );
+		$this->assertStringContainsString( 'dotLottie 2', $upload( $this->dotLottie( 'a' ), 'ANIM.LOTTIE' ) );
+		$this->assertSame( 0, $upload( $this->dotLottie(), 'anim.lottie' ) );
+		$this->assertSame( 0, $upload( $this->lottieJSON(), 'anim.json' ) );
+		$this->assertSame( 0, $upload( $this->dotLottie( 'a' ), 'archive.zip' ) );
+		$this->assertSame( 'earlier error', $upload( $this->dotLottie( 'a' ), 'anim.lottie', 'earlier error' ) );
+	}
+
+	/**
+	 * The filters that run before an upload is handled.
+	 *
+	 * @return array
+	 */
+	public function uploadHooks() {
+		return [
+			'form upload' => [ 'wp_handle_upload_prefilter' ],
+			'sideload'    => [ 'wp_handle_sideload_prefilter' ],
+		];
 	}
 
 	public function test_other_zip_archives_named_lottie_are_refused() {
@@ -133,6 +164,7 @@ class MimesTest extends WP_UnitTestCase {
 			'other manifest'    => [ 'manifest.json' => '{"name":"extension"}' ],
 			'no animations'     => [ 'manifest.json' => '{"animations":[]}' ],
 			'missing animation' => [ 'manifest.json' => '{"animations":[{"id":"one"}]}' ],
+			'junk animation'    => [ 'manifest.json' => '{"animations":[{"id":"one"}]}', 'animations/one.json' => 'junk', 'evil.php' => '<?php echo 1;' ],
 			'broken manifest'   => [ 'manifest.json' => 'not json' ],
 		];
 
@@ -200,6 +232,45 @@ class MimesTest extends WP_UnitTestCase {
 		$result = wp_check_filetype_and_ext( $this->tempFile( $this->lottieJSON() ), 'anim.json', [ 'json' => 'application/json' ] );
 
 		$this->assertSame( 'json', $result['ext'] );
+	}
+
+	public function test_json_allowed_by_another_plugin_is_left_to_core() {
+		$file  = $this->tempFile( '{"name":"not an animation"}' );
+		$core  = [
+			'ext'             => 'json',
+			'type'            => 'text/plain',
+			'proper_filename' => false,
+		];
+		$allow = function ( $mimes ) {
+			$mimes['json'] = 'text/plain';
+			return $mimes;
+		};
+
+		$this->assertFalse( apply_filters( 'wp_check_filetype_and_ext', $core, $file, 'data.json', null, 'text/plain' )['ext'] );
+
+		foreach ( [ 5, 20 ] as $priority ) {
+			add_filter( 'upload_mimes', $allow, $priority );
+			$this->assertSame( 'text/plain', get_allowed_mime_types()['json'] );
+			$this->assertSame( $core, apply_filters( 'wp_check_filetype_and_ext', $core, $file, 'data.json', null, 'text/plain' ) );
+			remove_filter( 'upload_mimes', $allow, $priority );
+		}
+
+		$this->assertFalse( apply_filters( 'wp_check_filetype_and_ext', $core, $file, 'data.json', null, 'text/plain' )['ext'] );
+	}
+
+	public function test_a_form_with_its_own_json_type_accepts_other_json() {
+		$file = $this->tempFile( '{"name":"not an animation"}' );
+		$html = $this->tempFile( '<html><script>alert(1)</script></html>' );
+		$own  = [ 'json' => 'application/json' ];
+		$core = [
+			'ext'             => 'json',
+			'type'            => 'application/json',
+			'proper_filename' => false,
+		];
+
+		$this->assertSame( $core, apply_filters( 'wp_check_filetype_and_ext', $core, $file, 'data.json', $own, 'application/json' ) );
+		$this->assertFalse( wp_check_filetype_and_ext( $html, 'evil.json', $own )['ext'] );
+		$this->assertFalse( wp_check_filetype_and_ext( $file, 'data.json', get_allowed_mime_types() )['ext'] );
 	}
 
 	public function test_missing_file_is_not_a_lottie() {
